@@ -29,8 +29,8 @@ android {
         applicationId "app.fileosophy.files"
         minSdkVersion libs.versions.minSdk.get().toInteger()
         targetSdkVersion libs.versions.targetSdk.get().toInteger()
-        versionCode 180
-        versionName "1.14.2"
+        versionCode 181
+        versionName "1.14.3"
         multiDexEnabled true
 
         vectorDrawables.useSupportLibrary = true
@@ -210,7 +210,6 @@ dependencies {
     implementation libs.libsu.io
 
     playImplementation libs.cloudrail.si.android
-    playImplementation libs.junrar
     playImplementation libs.google.play.billing
 
     implementation libs.mpAndroidChart//Nice charts and graphs
@@ -256,6 +255,7 @@ dependencies {
     implementation libs.rxjava
 
     implementation project(':commons_compress_7z')
+    implementation libs.junrar
     implementation project(':file_operations')
     implementation project(':portscanner')
 

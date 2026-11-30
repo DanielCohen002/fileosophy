@@ -100,7 +100,7 @@ public abstract class CompressedHelper {
 
     if (isZip(type)) {
       extractor = new ZipExtractor(context, file.getPath(), outputPath, listener, updatePosition);
-    } else if (BuildConfig.FLAVOR.equals("play") && isRar(type)) {
+    } else if (isRar(type)) {
       extractor = new RarExtractor(context, file.getPath(), outputPath, listener, updatePosition);
     } else if (isTar(type)) {
       extractor = new TarExtractor(context, file.getPath(), outputPath, listener, updatePosition);
@@ -144,7 +144,7 @@ public abstract class CompressedHelper {
 
     if (isZip(type)) {
       decompressor = new ZipDecompressor(context);
-    } else if (BuildConfig.FLAVOR.equals("play") && isRar(type)) {
+    } else if (isRar(type)) {
       decompressor = new RarDecompressor(context);
     } else if (isTar(type)) {
       decompressor = new TarDecompressor(context);
