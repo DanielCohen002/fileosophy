@@ -217,6 +217,59 @@ class PdfViewerActivity : AppCompatActivity() {
         // last sharp bitmap per visible page, shown while a newer one renders
         private val sharpByPage = SparseArray<Bitmap>()
 
+        // scroll bar: shown while scrolling, can be dragged to jump through the document
+        private val density = context.resources.displayMetrics.density
+        private val thumbPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#CCFFFFFF") }
+        private val thumbRect = RectF()
+        private var thumbVisible = false
+        private var draggingThumb = false
+        private val hideThumb =
+            Runnable {
+                if (!draggingThumb) {
+                    thumbVisible = false
+                    invalidate()
+                }
+            }
+
+        private fun thumbHeight(): Float {
+            val contentHeight = docHeight * scale
+            return max(48f * density, height * height / contentHeight).coerceAtMost(height.toFloat())
+        }
+
+        private fun thumbTop(): Float {
+            val range = docHeight * scale - height
+            if (range <= 0f) return 0f
+            return (-ty / range).coerceIn(0f, 1f) * (height - thumbHeight())
+        }
+
+        private fun scrollable() = docHeight * scale > height
+
+        private fun showThumb() {
+            if (!scrollable()) return
+            thumbVisible = true
+            removeCallbacks(hideThumb)
+            postDelayed(hideThumb, THUMB_HIDE_DELAY_MS)
+        }
+
+        /** Moves the document so the thumb's centre follows [y]. */
+        private fun dragThumbTo(y: Float) {
+            val travel = height - thumbHeight()
+            if (travel <= 0f) return
+            val progress = ((y - thumbHeight() / 2f) / travel).coerceIn(0f, 1f)
+            ty = -progress * (docHeight * scale - height)
+            clampTransform()
+            onTransformChanged()
+        }
+
+        private fun inThumbStrip(event: MotionEvent): Boolean {
+            if (!scrollable()) return false
+            val top = thumbTop()
+            val slop = 16f * density
+            return event.x >= width - 36f * density &&
+                event.y >= top - slop &&
+                event.y <= top + thumbHeight() + slop
+        }
+
         private val scaleDetector =
             ScaleGestureDetector(
                 context,
@@ -324,6 +377,7 @@ class PdfViewerActivity : AppCompatActivity() {
             }
             docHeight = y - PAGE_GAP
             clampTransform()
+            showThumb()
         }
 
         private fun clampTransform() {
@@ -383,6 +437,7 @@ class PdfViewerActivity : AppCompatActivity() {
 
         private fun onTransformChanged() {
             invalidate()
+            showThumb()
             if (pageSizes.isEmpty() || heights.isEmpty()) return
             val centerY = (height / 2f - ty) / scale
             val page = min(tops.indexOfLast { it <= centerY }.coerceAtLeast(0), pageSizes.size - 1)
@@ -403,6 +458,25 @@ class PdfViewerActivity : AppCompatActivity() {
         }
 
         override fun onTouchEvent(event: MotionEvent): Boolean {
+            if (event.actionMasked == MotionEvent.ACTION_DOWN && inThumbStrip(event)) {
+                draggingThumb = true
+                flingScroller.forceFinished(true)
+                thumbVisible = true
+                removeCallbacks(hideThumb)
+                parent?.requestDisallowInterceptTouchEvent(true)
+                dragThumbTo(event.y)
+                return true
+            }
+            if (draggingThumb) {
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_MOVE -> dragThumbTo(event.y)
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        draggingThumb = false
+                        showThumb()
+                    }
+                }
+                return true
+            }
             scaleDetector.onTouchEvent(event)
             gestureDetector.onTouchEvent(event)
             return true
@@ -439,6 +513,16 @@ class PdfViewerActivity : AppCompatActivity() {
                 }
             }
             canvas.restore()
+            drawThumb(canvas)
+        }
+
+        private fun drawThumb(canvas: Canvas) {
+            if (!thumbVisible || !scrollable()) return
+            val thumbWidth = (if (draggingThumb) 10f else 6f) * density
+            val margin = 3f * density
+            val top = thumbTop()
+            thumbRect.set(width - margin - thumbWidth, top, width - margin, top + thumbHeight())
+            canvas.drawRoundRect(thumbRect, thumbWidth / 2f, thumbWidth / 2f, thumbPaint)
         }
 
         private fun sharpKey(page: Int, targetWidth: Int) = page.toLong() * 100_000L + targetWidth
@@ -485,5 +569,6 @@ class PdfViewerActivity : AppCompatActivity() {
         private const val PAGE_GAP = 8f
         private const val SHARP_STEP = 256
         private const val MAX_BITMAP_EDGE = 4096f
+        private const val THUMB_HIDE_DELAY_MS = 1800L
     }
 }

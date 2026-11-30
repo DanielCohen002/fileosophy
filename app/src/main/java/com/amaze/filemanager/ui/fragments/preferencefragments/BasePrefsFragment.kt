@@ -48,6 +48,37 @@ abstract class BasePrefsFragment : PreferenceFragmentCompat(), FolderChooserDial
     ) {
         super.onViewCreated(view, savedInstanceState)
 
+        // thin divider lines between the settings, drawn here because the theme's own list
+        // divider is not visible on these screens
+        val isLightTheme = activity.utilsProvider.appTheme == com.amaze.filemanager.ui.theme.AppTheme.LIGHT
+        val lineColor =
+            ColorUtils.setAlphaComponent(if (isLightTheme) Color.BLACK else Color.WHITE, DIVIDER_ALPHA)
+        val heightPx = maxOf(1, resources.displayMetrics.density.toInt())
+        setDivider(null) // the built-in one does not draw on these screens
+        val linePaint = android.graphics.Paint().apply { color = lineColor }
+        // drawn over the bottom edge of each row, and only while "Show Dividers" is on
+        listView.addItemDecoration(
+            object : RecyclerView.ItemDecoration() {
+                override fun onDrawOver(
+                    c: android.graphics.Canvas,
+                    parent: RecyclerView,
+                    state: RecyclerView.State,
+                ) {
+                    if (!activity.getBoolean(PreferencesConstants.PREFERENCE_SHOW_DIVIDERS)) return
+                    for (i in 0 until parent.childCount - 1) {
+                        val child = parent.getChildAt(i)
+                        c.drawRect(
+                            parent.paddingLeft.toFloat(),
+                            (child.bottom - heightPx).toFloat(),
+                            (parent.width - parent.paddingRight).toFloat(),
+                            child.bottom.toFloat(),
+                            linePaint,
+                        )
+                    }
+                }
+            },
+        )
+
         // Opened from a settings search result: bring the setting into view and blink it
         val key = arguments?.getString(ARG_SCROLL_TO_KEY)
         if (savedInstanceState == null && key != null) {
@@ -116,6 +147,7 @@ abstract class BasePrefsFragment : PreferenceFragmentCompat(), FolderChooserDial
 
         // same blink as the file list uses for a file it jumped to
         private const val BLINK_ALPHA = 150
+        private const val DIVIDER_ALPHA = 48
         private const val BLINK_DURATION_MS = 180L
         private const val BLINK_REPEAT_COUNT = 3
         private const val BLINK_DELAY_MS = 200L

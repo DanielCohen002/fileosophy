@@ -169,6 +169,9 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
   private int offset = 0;
   private final boolean enableMarquee;
   private final int dragAndDropPreference;
+
+  /** Adapter position the current drag-to-select last reached, or -1 when no drag is running. */
+  public int lastDragSelectPosition = -1;
   private final boolean isGrid;
 
   @IntDef({VIEW_GENERIC, VIEW_PICTURE, VIEW_APK, VIEW_THUMB})
@@ -1243,10 +1246,25 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     if (dragAndDropPreference != PreferencesConstants.PREFERENCE_DRAG_DEFAULT
         && (getItemsDigested().get(position).getChecked() == ListItem.CHECKED
             || dragAndDropPreference == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT)) {
-      // toggle drag flag to true for list item due to the fact
-      // that we might have set it false in a previous drag event
-      if (!getItemsDigested().get(position).shouldToggleDragChecked) {
-        getItemsDigested().get(position).toggleShouldToggleDragChecked();
+      // A previous drag-to-select leaves every item it passed over flagged as "already toggled",
+      // and such items would be skipped by the next drag. Re-arm all of them, not just the one
+      // the drag starts on.
+      for (ListItem item : getItemsDigested()) {
+        item.shouldToggleDragChecked = true;
+      }
+
+      lastDragSelectPosition = position;
+
+      // No drag-entered event fires for the view the drag starts on, so select it here;
+      // otherwise the first item touched is never part of the selection.
+      if (dragAndDropPreference == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT
+          && getItemsDigested().get(position).getChecked() != ListItem.CHECKED
+          && getItemsDigested().get(position).specialType != TYPE_BACK) {
+        mainFragment.registerListItemChecked(
+            position,
+            mainFragment.getMainFragmentViewModel().isList()
+                ? itemViewHolder.checkImageView
+                : itemViewHolder.checkImageViewGrid);
       }
 
       View shadowView =

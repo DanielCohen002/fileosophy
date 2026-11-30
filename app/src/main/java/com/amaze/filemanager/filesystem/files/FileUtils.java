@@ -699,7 +699,7 @@ public class FileUtils {
 
     if (f.getName().toLowerCase().endsWith(".apk")) {
       GeneralDialogCreation.showPackageDialog(f, mainActivity);
-    } else if (defaultHandler && CompressedHelper.isFileExtractable(f.getPath())) {
+    } else if (CompressedHelper.isFileExtractable(f.getPath())) {
       GeneralDialogCreation.showArchiveDialog(f, mainActivity);
     } else if (f.getName().toLowerCase().endsWith(".pdf")) {
       openPdfViewer(

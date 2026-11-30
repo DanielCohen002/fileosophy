@@ -299,7 +299,8 @@ public class MainFragment extends Fragment
     // View footerView = getActivity().getLayoutInflater().inflate(R.layout.divider, null);// TODO:
     // 23/5/2017 use or delete
     dividerItemDecoration =
-        new DividerItemDecoration(requireActivity(), false, getBoolean(PREFERENCE_SHOW_DIVIDERS));
+        new DividerItemDecoration(
+            requireActivity(), false, () -> getBoolean(PREFERENCE_SHOW_DIVIDERS));
     listView.addItemDecoration(dividerItemDecoration);
     mSwipeRefreshLayout.setColorSchemeColors(mainFragmentViewModel.getAccentColor());
     DefaultItemAnimator animator = new DefaultItemAnimator();
@@ -929,7 +930,7 @@ public class MainFragment extends Fragment
     if (mainFragmentViewModel.getAddHeader() && mainFragmentViewModel.isList()) {
       dividerItemDecoration =
           new DividerItemDecoration(
-              requireMainActivity(), true, getBoolean(PREFERENCE_SHOW_DIVIDERS));
+              requireMainActivity(), true, () -> getBoolean(PREFERENCE_SHOW_DIVIDERS));
       listView.addItemDecoration(dividerItemDecoration);
       mainFragmentViewModel.setAddHeader(false);
     }
@@ -1377,6 +1378,8 @@ public class MainFragment extends Fragment
   @Override
   public void onResume() {
     super.onResume();
+    // the dividers setting may have been changed in the settings while this list was hidden
+    if (listView != null) listView.invalidateItemDecorations();
     resumeDecryptOperations();
     startFileObserver();
   }

@@ -274,7 +274,7 @@ class MainActivityViewModel(val applicationContext: Application) :
             val trashBinFilesList =
                 mediaFileInfoList.map {
                     it.generateBaseFile()
-                        .toTrashBinFile(applicationContext)
+                        .toTrashBinFileForBin(applicationContext)
                 }
             AppConfig.getInstance().trashBinInstance.moveToBin(
                 trashBinFilesList,

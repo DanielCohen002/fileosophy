@@ -2,6 +2,7 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- hidden: Remember paths
     <com.amaze.filemanager.ui.views.preference.CheckBox
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -9,6 +10,8 @@
         app:key="savepaths"
         app:summary="@string/save_path_summary"
         app:title="@string/save_paths" />
+    -->
+    <!-- hidden: Custom paths
     <com.amaze.filemanager.ui.views.preference.CheckBox
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -16,6 +19,8 @@
         app:key="typeablepaths"
         app:summary="@string/typeable_paths_summary"
         app:title="@string/typeable_paths_title" />
+    -->
+    <!-- hidden: Open files as new task
     <com.amaze.filemanager.ui.views.preference.CheckBox
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -23,6 +28,7 @@
         app:key="texteditor_newstack"
         app:summary="@string/preference_newstack_summary"
         app:title="@string/preference_newstack_title" />
+    -->
     <com.amaze.filemanager.ui.views.preference.CheckBox
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -35,18 +41,23 @@
         app:key="clear_open_file"
         app:summary="@string/clear_open_file_summary"
         app:title="@string/clear_open_file" />
+    <!-- hidden: Disable player intent filters
     <com.amaze.filemanager.ui.views.preference.CheckBox
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:key="disable_player_intent_filters"
         app:summary="@string/disable_player_intent_filters_summary"
         app:title="@string/disable_player_intent_filters" />
+    -->
+    <!-- hidden: Archive Extract Folder
     <Preference
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:key="extractpath"
         app:summary="@string/archive_summary"
         app:title="@string/archive_extract_folder"></Preference>
+    -->
+    <!-- hidden: File Deletion section
     <PreferenceCategory android:title="@string/file_deletion">
         <Preference
             android:layout_width="wrap_content"
@@ -84,6 +95,8 @@
             app:summary="@string/preference_delete_permanently_without_confirmation_summary"
             app:title="@string/preference_delete_permanently_without_confirmation" />
     </PreferenceCategory>
+    -->
+    <!-- hidden: Advanced Search section
     <PreferenceCategory android:title="@string/advanced_search">
 
         <com.amaze.filemanager.ui.views.preference.CheckBox
@@ -99,21 +112,26 @@
             app:summary="@string/match_content_summary"
             app:title="@string/match_content" />
     </PreferenceCategory>
+    -->
     <PreferenceCategory app:title="@string/advanced">
         <com.amaze.filemanager.ui.views.preference.CheckBox
             app:defaultValue="false"
             app:key="shizuku_eject_enabled"
             app:summary="@string/shizuku_setup_summary_not_installed"
             app:title="@string/shizuku_setup_title" />
+    <!-- hidden: Use legacy listing for root
         <com.amaze.filemanager.ui.views.preference.CheckBox
             app:defaultValue="false"
             app:key="legacyListing"
             app:summary="@string/legacy_listing_summary"
             app:title="@string/legacy_listing_title" />
+    -->
+    <!-- hidden: Root Explorer
         <com.amaze.filemanager.ui.views.preference.CheckBox
             app:defaultValue="false"
             app:key="rootmode"
             app:summary="@string/root_mode_summary"
             app:title="@string/root_mode" />
+    -->
     </PreferenceCategory>
 </PreferenceScreen>

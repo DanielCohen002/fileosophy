@@ -128,14 +128,14 @@ public class ExtractService extends AbstractProgressiveService {
             getApplicationContext(), 1234, stopIntent, getPendingIntentFlag(FLAG_UPDATE_CURRENT));
     NotificationCompat.Action action =
         new NotificationCompat.Action(
-            R.drawable.ic_zip_box_grey, getString(R.string.stop_ftp), stopPendingIntent);
+            R.drawable.ic_fileosophy_monochrome, getString(R.string.stop_ftp), stopPendingIntent);
 
     mBuilder =
         new NotificationCompat.Builder(
             getApplicationContext(), NotificationConstants.CHANNEL_NORMAL_ID);
     mBuilder
         .setContentIntent(pendingIntent)
-        .setSmallIcon(R.drawable.ic_zip_box_grey)
+        .setSmallIcon(R.drawable.ic_fileosophy_monochrome)
         .setContentIntent(pendingIntent)
         .setCustomContentView(customSmallContentViews)
         .setCustomBigContentView(customBigContentViews)
@@ -349,7 +349,10 @@ public class ExtractService extends AbstractProgressiveService {
                       R.string.error_bad_archive_with_info, compressedPath, e.getMessage()));
           return true;
         } catch (CorruptedInputException e) {
-          LOG.debug("Corrupted LZMA input", e);
+          LOG.error("Corrupted LZMA input in " + compressedPath, e);
+          AppConfig.toast(
+              getApplicationContext(),
+              extractService.getString(R.string.error_bad_archive_without_info, compressedPath));
           return false;
         } catch (IOException e) {
           if (PasswordRequiredException.class.isAssignableFrom(e.getClass())) {

@@ -38,11 +38,21 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration {
 
   private Drawable mDivider;
 
-  private boolean show;
+  /** Asked on every draw, so the divider setting takes effect without reopening the list. */
+  public interface ShowDividers {
+    boolean get();
+  }
+
+  private ShowDividers show;
   private int leftPaddingPx = 0, rightPaddingPx = 0;
   private boolean showtopbottomdividers;
 
   public DividerItemDecoration(Context context, boolean showtopbottomdividers, boolean show) {
+    this(context, showtopbottomdividers, () -> show);
+  }
+
+  public DividerItemDecoration(
+      Context context, boolean showtopbottomdividers, ShowDividers show) {
     final TypedArray typedArray = context.obtainStyledAttributes(ATTRS);
     mDivider = typedArray.getDrawable(0);
     typedArray.recycle();
@@ -56,7 +66,7 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration {
   public void onDraw(Canvas c, RecyclerView parent, RecyclerView.State state) {
     super.onDraw(c, parent, state);
 
-    if (!show) return;
+    if (!show.get()) return;
     if (mDivider != null) drawVertical(c, parent);
   }
 

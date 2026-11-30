@@ -112,6 +112,8 @@
     <string name="light">Material Light</string>
     <string name="dark">Material Dark</string>
     <string name="daytime">Daytime</string>
+    <string name="amoled_black_title">Pure black (OLED)</string>
+    <string name="amoled_black_summary">Use a pure black background instead of dark gray whenever the dark theme is on</string>
     <string name="black">Black (for OLED)</string>
     <string name="system">System (follow system theme)</string>
     <!--Skin-->
@@ -612,6 +614,7 @@
     <string name="cloud_token_lost">Token lost, please sign-in again</string>
     <string name="monofont">Monospace Font</string>
     <string name="showHeaders">Show Headers</string>
+    <string name="show_headers_summary">Show the \"Folders\" and \"Files\" labels above each group in the file list</string>
 	
 	<!--FROM HERE ON STRINGS ARE EXCLUSIVELY USED IN plurals.xml-->
 	<string name="no_items">No items</string>
@@ -795,7 +798,7 @@
     <string name="error_permission_denied">Permission denied</string>
     <string name="error_archive_password_incorrect">Wrong archive password.</string>
     <string name="error_archive_cannot_extract">Cannot extract archive entry \"%s\" to \"%s\".</string>
-    <string name="drag_and_drop_preference">Select drag and drop preference (Experimental)</string>
+    <string name="drag_and_drop_preference">Select drag and drop preference</string>
     <string name="drag_to_move_copy">Touch and drag to move or copy files</string>
     <string name="drag_to_select">Touch and drag to select files</string>
     <string name="disable">Disable</string>

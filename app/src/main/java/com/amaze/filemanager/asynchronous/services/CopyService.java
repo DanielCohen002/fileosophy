@@ -140,12 +140,12 @@ public class CopyService extends AbstractProgressiveService {
         PendingIntent.getBroadcast(c, 1234, stopIntent, getPendingIntentFlag(FLAG_UPDATE_CURRENT));
     NotificationCompat.Action action =
         new NotificationCompat.Action(
-            R.drawable.ic_content_copy_white_36dp, getString(R.string.stop_ftp), stopPendingIntent);
+            R.drawable.ic_fileosophy_monochrome, getString(R.string.stop_ftp), stopPendingIntent);
 
     mBuilder =
         new NotificationCompat.Builder(c, NotificationConstants.CHANNEL_NORMAL_ID)
             .setContentIntent(pendingIntent)
-            .setSmallIcon(R.drawable.ic_content_copy_white_36dp)
+            .setSmallIcon(R.drawable.ic_fileosophy_monochrome)
             .setCustomContentView(customSmallContentViews)
             .setCustomBigContentView(customBigContentViews)
             .setCustomHeadsUpContentView(customSmallContentViews)
@@ -245,7 +245,7 @@ public class CopyService extends AbstractProgressiveService {
 
     NotificationCompat.Builder builder =
         new NotificationCompat.Builder(c, NotificationConstants.CHANNEL_NORMAL_ID)
-            .setSmallIcon(R.drawable.ic_content_copy_white_36dp)
+            .setSmallIcon(R.drawable.ic_fileosophy_monochrome)
             .setContentTitle(getString(move ? R.string.move_complete : R.string.copy_complete))
             .setContentText(
                 getString(

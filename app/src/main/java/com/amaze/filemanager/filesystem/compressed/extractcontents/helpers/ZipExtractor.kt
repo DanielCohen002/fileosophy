@@ -84,7 +84,16 @@ class ZipExtractor(
             }
             listener.onFinish()
         } catch (e: ZipException) {
-            if (true == e.message?.lowercase()?.contains("password")) {
+            val message = e.message?.lowercase()
+            val passwordWasGiven = ArchivePasswordCache.getInstance().containsKey(filePath)
+            // zip4j reports a wrong password either directly or, for classic zip encryption, as a
+            // checksum failure once the entry has been read
+            if (true == message?.contains("password") ||
+                (
+                    passwordWasGiven &&
+                        (message?.contains("crc") == true || message?.contains("checksum") == true)
+                )
+            ) {
                 // Hack.
                 // zip4j uses ZipException for all problems, so we need to distinguish password
                 // related problems and throw PasswordRequiredException here
@@ -120,6 +129,22 @@ class ZipExtractor(
             // creating directory if not already exists
             MakeDirectoryOperation.mkdir(outputFile.parentFile, context)
         }
+        try {
+            extractFile(context, zipFile, entry, outputFile, outputDir)
+        } catch (t: Throwable) {
+            // never leave a truncated or empty file behind
+            outputFile.delete()
+            throw t
+        }
+    }
+
+    private fun extractFile(
+        context: Context,
+        zipFile: ZipFile,
+        entry: FileHeader,
+        outputFile: File,
+        outputDir: String,
+    ) {
         BufferedInputStream(zipFile.getInputStream(entry)).use { inputStream ->
             FileUtil.getOutputStream(outputFile, context)?.let { fileOutputStream ->
                 BufferedOutputStream(fileOutputStream).run {

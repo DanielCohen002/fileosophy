@@ -6,6 +6,11 @@
         app:title="@string/theme" />
     <com.amaze.filemanager.ui.views.preference.CheckBox
         app:defaultValue="false"
+        app:key="amoled_black"
+        app:summary="@string/amoled_black_summary"
+        app:title="@string/amoled_black_title" />
+    <com.amaze.filemanager.ui.views.preference.CheckBox
+        app:defaultValue="false"
         app:key="follow_battery_saver"
         app:summary="@string/follow_battery_saver_desc"
         app:title="@string/follow_battery_saver_title"
@@ -30,11 +35,13 @@
     <com.amaze.filemanager.ui.views.preference.CheckBox
         app:defaultValue="true"
         app:key="showHeaders"
+        app:summary="@string/show_headers_summary"
         app:title="@string/showHeaders" />
     <com.amaze.filemanager.ui.views.preference.CheckBox
         app:defaultValue="true"
         app:key="enableMarqueeFilename"
         app:title="@string/enable_marquee_filename" />
+    <!-- hidden: Color section (Select color config, Colorize Icons, Colored Navigation bar)
     <PreferenceCategory android:title="@string/color_title">
         <Preference
             app:key="selectcolorconfig"
@@ -52,4 +59,5 @@
             app:summary="@string/colored_navigvation_sum"
             app:title="@string/colored_navigation" />
     </PreferenceCategory>
+    -->
 </PreferenceScreen>

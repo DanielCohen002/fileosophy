@@ -159,6 +159,28 @@ class SevenZipExtractor(
                 outputFile.setLastModified(lastModifiedDate)
             }
         }?.onFailure {
+            // never leave a truncated or empty file behind
+            outputFile.delete()
+            val passwordWasGiven = ArchivePasswordCache.getInstance().containsKey(filePath)
+            // With a wrong password the data decrypts to garbage, which only shows up as a decoder
+            // error or checksum mismatch. Report it as a password problem so the user is told
+            // and asked again, instead of failing silently.
+            if (passwordWasGiven &&
+                (
+                    it is CorruptedInputException ||
+                        (
+                            it is IOException &&
+                                it !is PasswordRequiredException &&
+                                it.message?.let { msg ->
+                                    msg.contains("checksum", true) ||
+                                        msg.contains("crc", true) ||
+                                        msg.contains("Unexpected end of 7z data", true)
+                                } == true
+                        )
+                )
+            ) {
+                throw PasswordRequiredException(filePath)
+            }
             throw it
         } ?: AppConfig.toast(
             context,

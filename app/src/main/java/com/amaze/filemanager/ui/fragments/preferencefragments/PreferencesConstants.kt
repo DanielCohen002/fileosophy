@@ -24,6 +24,7 @@ object PreferencesConstants {
     // appearance_prefs.xml
     const val FRAGMENT_THEME = "theme"
     const val FRAGMENT_FOLLOW_BATTERY_SAVER = "follow_battery_saver"
+    const val PREFERENCE_AMOLED_BLACK = "amoled_black"
     const val PREFERENCE_USE_CIRCULAR_IMAGES = "circularimages"
     const val PREFERENCE_SHOW_DIVIDERS = "showDividers"
     const val PREFERENCE_SHOW_HEADERS = "showHeaders"

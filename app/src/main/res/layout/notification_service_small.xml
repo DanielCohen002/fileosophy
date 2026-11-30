@@ -14,9 +14,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textStyle="bold"
+            android:singleLine="true"
             android:ellipsize="middle"
             android:layout_alignParentLeft="true"
             android:layout_alignParentStart="true"
+            android:layout_toLeftOf="@+id/notification_service_textView_written_small"
+            android:layout_toStartOf="@+id/notification_service_textView_written_small"
             style="@style/TextAppearance.Compat.Notification.Info"
             />
 
@@ -24,6 +27,7 @@
             android:id="@+id/notification_service_textView_written_small"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:singleLine="true"
             android:layout_marginLeft="@dimen/material_generic"
             android:layout_marginStart="@dimen/material_generic"
             android:layout_alignParentRight="true"

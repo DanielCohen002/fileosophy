@@ -1620,7 +1620,8 @@ public class HybridFile {
     if (trashBin == null) {
       return false;
     }
-    List<TrashBinFile> trashBinFiles = Collections.singletonList(this.toTrashBinFile(context));
+    List<TrashBinFile> trashBinFiles =
+        Collections.singletonList(this.toTrashBinFileForBin(context));
     AtomicBoolean moved = new AtomicBoolean(false);
     trashBin.moveToBin(
         trashBinFiles,
@@ -1898,6 +1899,42 @@ public class HybridFile {
    */
   public TrashBinFile toTrashBinFile(Context context) {
     return new TrashBinFile(getName(context), isDirectory(context), path, length(context), null);
+  }
+
+  /**
+   * Like {@link #toTrashBinFile(Context)}, but safe to move into the bin when the bin already holds
+   * a file with the same name. The bin stores files flat by name, so a clash would overwrite the
+   * older file (or make moving a folder fail). A trashed copy of this very path is replaced, since
+   * the bin tracks entries by original path; any other clash gets a "(n)" suffix.
+   */
+  public TrashBinFile toTrashBinFileForBin(Context context) {
+    TrashBin trashBin = AppConfig.getInstance().getTrashBinInstance();
+    String name = getName(context);
+    boolean isDir = isDirectory(context);
+    long size = length(context);
+    if (trashBin == null) {
+      return new TrashBinFile(name, isDir, path, size, null);
+    }
+    for (TrashBinFile inBin : trashBin.listFilesInBin()) {
+      if (path.equals(inBin.getPath())) {
+        trashBin.deletePermanently(
+            Collections.singletonList(inBin),
+            p -> DeleteOperation.deleteFile(new File(p), context),
+            false);
+      }
+    }
+    int dot = isDir ? -1 : name.lastIndexOf('.');
+    String base = dot > 0 ? name.substring(0, dot) : name;
+    String ext = dot > 0 ? name.substring(dot) : "";
+    String candidate = name;
+    int n = 1;
+    while (new File(
+            new TrashBinFile(candidate, isDir, path, size, null)
+                .getDeletedPath(trashBin.getConfig()))
+        .exists()) {
+      candidate = base + " (" + n++ + ")" + ext;
+    }
+    return new TrashBinFile(candidate, isDir, path, size, null);
   }
 
   /**

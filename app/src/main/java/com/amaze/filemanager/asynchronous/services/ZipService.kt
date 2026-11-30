@@ -154,13 +154,13 @@ class ZipService : AbstractProgressiveService() {
             )
         val action =
             NotificationCompat.Action(
-                R.drawable.ic_zip_box_grey,
+                R.drawable.ic_fileosophy_monochrome,
                 getString(R.string.stop_ftp),
                 stopPendingIntent,
             )
         mBuilder =
             NotificationCompat.Builder(this, NotificationConstants.CHANNEL_NORMAL_ID)
-                .setSmallIcon(R.drawable.ic_zip_box_grey)
+                .setSmallIcon(R.drawable.ic_fileosophy_monochrome)
                 .setContentIntent(pendingIntent)
                 .setCustomContentView(customSmallContentViews)
                 .setCustomBigContentView(customBigContentViews)

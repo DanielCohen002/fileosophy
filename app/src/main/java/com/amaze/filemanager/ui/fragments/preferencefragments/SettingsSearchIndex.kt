@@ -62,9 +62,10 @@ object SettingsSearchIndex {
             Screen(R.xml.appearance_prefs, R.string.appearance) { AppearancePrefsFragment() },
             Screen(R.xml.ui_prefs, R.string.ui) { UiPrefsFragment() },
             Screen(R.xml.behavior_prefs, R.string.behavior) { BehaviorPrefsFragment() },
-            Screen(R.xml.security_prefs, R.string.security) { SecurityPrefsFragment() },
+            // hidden from users: Security (all of its settings are hidden) and Color
+            // Screen(R.xml.security_prefs, R.string.security) { SecurityPrefsFragment() },
             Screen(R.xml.backup_prefs, R.string.backup) { BackupPrefsFragment() },
-            Screen(R.xml.color_prefs, R.string.color_title) { ColorPrefsFragment() },
+            // Screen(R.xml.color_prefs, R.string.color_title) { ColorPrefsFragment() },
             Screen(R.xml.bookmarks_prefs, R.string.show_bookmarks_pref) {
                 BookmarksPrefsFragment()
             },

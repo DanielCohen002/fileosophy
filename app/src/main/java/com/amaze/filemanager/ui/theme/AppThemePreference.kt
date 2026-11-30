@@ -64,10 +64,19 @@ enum class AppThemePreference(val id: Int, val canBeLight: Boolean) {
                 PreferencesConstants.FRAGMENT_FOLLOW_BATTERY_SAVER,
                 false,
             )
-        return getSimpleTheme(
-            isNightMode(context),
-            followBatterySaver && isBatterySaverMode(context),
-        )
+        val theme =
+            getSimpleTheme(
+                isNightMode(context),
+                followBatterySaver && isBatterySaverMode(context),
+            )
+        // "Pure black" is a modifier of the dark theme rather than a theme of its own
+        return if (theme == AppTheme.DARK &&
+            preferences.getBoolean(PreferencesConstants.PREFERENCE_AMOLED_BLACK, false)
+        ) {
+            AppTheme.BLACK
+        } else {
+            theme
+        }
     }
 
     /**

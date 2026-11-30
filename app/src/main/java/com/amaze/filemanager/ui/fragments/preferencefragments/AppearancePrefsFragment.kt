@@ -45,19 +45,25 @@ class AppearancePrefsFragment : BasePrefsFragment() {
             "6",
         )
     private var currentTheme = 0
+
+    // Themes offered in the dialog (ids of AppThemePreference): Light, Dark, System.
+    // Black is now the "Pure black (OLED)" toggle and Daytime is no longer offered.
+    private val themeChoiceIds = intArrayOf(0, 1, 4)
     private var gridColumnPref: Preference? = null
 
     private val onClickTheme =
         Preference.OnPreferenceClickListener {
             val builder = MaterialDialog.Builder(activity)
-            builder.items(R.array.theme)
-                .itemsCallbackSingleChoice(currentTheme) { dialog, _, which, _ ->
+            val all = resources.getStringArray(R.array.theme)
+            builder.items(*themeChoiceIds.map { all[it] }.toTypedArray())
+                .itemsCallbackSingleChoice(themeChoiceIds.indexOf(currentTheme)) { dialog, _, which, _ ->
+                    val id = themeChoiceIds[which]
                     val editor = activity.prefs.edit()
-                    editor.putString(PreferencesConstants.FRAGMENT_THEME, which.toString())
+                    editor.putString(PreferencesConstants.FRAGMENT_THEME, id.toString())
                     editor.apply()
 
                     activity.utilsProvider.themeManager.setAppThemePreference(
-                        AppThemePreference.getTheme(which),
+                        AppThemePreference.getTheme(id),
                     )
                     activity.recreate()
 
@@ -133,7 +139,38 @@ class AppearancePrefsFragment : BasePrefsFragment() {
                 .getString(PreferencesConstants.FRAGMENT_THEME, "4")!!
                 .toInt()
 
+        if (currentTheme == AppThemePreference.BLACK_INDEX) {
+            // the old "Black" theme is now Dark plus the pure black toggle
+            currentTheme = AppThemePreference.DARK_INDEX
+            activity.prefs.edit()
+                .putString(PreferencesConstants.FRAGMENT_THEME, currentTheme.toString())
+                .putBoolean(PreferencesConstants.PREFERENCE_AMOLED_BLACK, true)
+                .apply()
+            activity.utilsProvider.themeManager.setAppThemePreference(
+                AppThemePreference.getTheme(currentTheme),
+            )
+            findPreference<androidx.preference.CheckBoxPreference>(
+                PreferencesConstants.PREFERENCE_AMOLED_BLACK,
+            )?.isChecked = true
+        }
+
         themePref?.summary = themes[currentTheme]
+
+        findPreference<Preference>(PreferencesConstants.PREFERENCE_SHOW_DIVIDERS)
+            ?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                // redraw this screen's own divider lines right away
+                listView.invalidate()
+                true
+            }
+
+        findPreference<Preference>(PreferencesConstants.PREFERENCE_AMOLED_BLACK)
+            ?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                // the theme changes with this preference, so rebuild the activity
+                activity.recreate()
+                true
+            }
         themePref?.onPreferenceClickListener = onClickTheme
 
         val batterySaverPref =
