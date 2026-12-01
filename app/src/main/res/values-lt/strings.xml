@@ -23,7 +23,6 @@
   <string name="drawer_close">Uždaryti navigacijos stalčių</string>
     <string name="icon">Ikonėlė</string>
     <string name="apps">Programėlių tvarkyklė</string>
-  <string name="ftp">FTP Serveris</string>
     <string name="setting">Nustatymai</string>
   <string name="select">Pasirinkti elementą</string>
   <string name="press_again">Paspauskite dar kart, kad išeitumėte</string>
@@ -138,7 +137,6 @@
     <string name="password">Slaptažodis</string>
   <string name="default_string">Numatytas</string>
   <string name="path">Kelias</string>
-  <string name="start_ftp">Pradžia</string>
   <string name="information">Informacija</string>
   <!-- reference to file accessed date -->
   <!-- reference to file modified date -->

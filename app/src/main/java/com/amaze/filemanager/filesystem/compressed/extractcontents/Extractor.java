@@ -137,6 +137,40 @@ public abstract class Extractor {
 
   public static class EmptyArchiveNotice extends IOException {}
 
+  /** The extracted files would not fit in the free space of the target volume. */
+  public static class NotEnoughSpaceNotice extends IOException {
+    public final long required;
+    public final long available;
+
+    public NotEnoughSpaceNotice(long required, long available) {
+      super("Needs " + required + " bytes but only " + available + " are free");
+      this.required = required;
+      this.available = available;
+    }
+  }
+
+  /**
+   * Size of the read and write buffers used while extracting. Android routes every write to shared
+   * storage through a system process, so small writes are very slow; large ones are not.
+   */
+  public static final int EXTRACT_BUFFER_SIZE = 512 * 1024;
+
+  /**
+   * Fails early, before anything is written, when [required] bytes will not fit in the free space
+   * where files are extracted to.
+   */
+  protected void ensureFreeSpace(long required) throws IOException {
+    File dir = new File(outputPath);
+    while (dir != null && !dir.exists()) {
+      dir = dir.getParentFile();
+    }
+    if (dir == null) return;
+    long free = dir.getUsableSpace();
+    if (required > free) {
+      throw new NotEnoughSpaceNotice(required, free);
+    }
+  }
+
   public static class BadArchiveNotice extends IOException {
     public BadArchiveNotice(@NonNull Throwable reason) {
       super(reason);

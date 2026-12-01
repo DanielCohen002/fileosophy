@@ -48,6 +48,7 @@ import com.amaze.filemanager.utils.DataUtils;
 import com.amaze.filemanager.utils.OTGUtil;
 import com.cloudrail.si.interfaces.CloudStorage;
 
+import android.app.Activity;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
@@ -58,10 +59,15 @@ import androidx.annotation.NonNull;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.PreferenceManager;
 
+import com.afollestad.materialdialogs.MaterialDialog;
+import com.amaze.filemanager.ui.activities.superclasses.ThemedActivity;
+import com.amaze.filemanager.ui.dialogs.GeneralDialogCreation;
+import java.lang.ref.WeakReference;
+
 import jcifs.smb.SmbException;
 
 public class DeleteTask
-    extends AsyncTask<ArrayList<HybridFileParcelable>, String, AsyncTaskResult<Boolean>> {
+    extends AsyncTask<ArrayList<HybridFileParcelable>, Integer, AsyncTaskResult<Boolean>> {
 
   private static final Logger LOG = LoggerFactory.getLogger(DeleteTask.class);
 
@@ -71,9 +77,14 @@ public class DeleteTask
   private CompressedExplorerFragment compressedExplorerFragment;
 
   private boolean doDeletePermanently;
+  private WeakReference<Activity> activityRef = new WeakReference<>(null);
+  private MaterialDialog progressDialog;
   private final DataUtils dataUtils = DataUtils.getInstance();
 
   public DeleteTask(@NonNull Context applicationContext, @NonNull boolean doDeletePermanently) {
+    if (applicationContext instanceof Activity) {
+      activityRef = new WeakReference<>((Activity) applicationContext);
+    }
     this.applicationContext = applicationContext.getApplicationContext();
     this.doDeletePermanently = doDeletePermanently;
     rootMode =
@@ -83,6 +94,9 @@ public class DeleteTask
 
   public DeleteTask(
       @NonNull Context applicationContext, CompressedExplorerFragment compressedExplorerFragment) {
+    if (applicationContext instanceof Activity) {
+      activityRef = new WeakReference<>((Activity) applicationContext);
+    }
     this.applicationContext = applicationContext.getApplicationContext();
     this.doDeletePermanently = false;
     rootMode =
@@ -92,9 +106,41 @@ public class DeleteTask
   }
 
   @Override
-  protected void onProgressUpdate(String... values) {
+  protected void onProgressUpdate(Integer... values) {
     super.onProgressUpdate(values);
-    Toast.makeText(applicationContext, values[0], Toast.LENGTH_SHORT).show();
+    final Activity activity = activityRef.get();
+    if (activity == null || activity.isFinishing() || files == null) return;
+    if (progressDialog == null) {
+      MaterialDialog.Builder builder = new MaterialDialog.Builder(activity);
+      if (activity instanceof ThemedActivity) {
+        ThemedActivity themed = (ThemedActivity) activity;
+        GeneralDialogCreation.applyLeatherStyle(builder, themed.getAppTheme());
+        builder
+            .theme(themed.getAppTheme().getMaterialDialogTheme())
+            .widgetColor(themed.getAccent())
+            .negativeColor(themed.getAccent());
+      }
+      progressDialog =
+          builder
+              .title(R.string.deleting)
+              .progress(false, files.size(), true)
+              .negativeText(R.string.cancel)
+              .cancelable(false)
+              .onNegative((dialog, which) -> cancel(false))
+              .show();
+    }
+    progressDialog.setProgress(values[0]);
+  }
+
+  private void dismissProgress() {
+    if (progressDialog != null) {
+      try {
+        progressDialog.dismiss();
+      } catch (IllegalArgumentException ignored) {
+        // window already gone
+      }
+      progressDialog = null;
+    }
   }
 
   @Override
@@ -105,7 +151,9 @@ public class DeleteTask
     boolean wasDeleted = true;
     if (files.size() == 0) return new AsyncTaskResult<>(true);
 
+    int done = 0;
     for (HybridFileParcelable file : files) {
+      if (isCancelled()) break;
       try {
         wasDeleted = doDeleteFile(file);
         if (!wasDeleted) break;
@@ -113,11 +161,8 @@ public class DeleteTask
         return new AsyncTaskResult<>(e);
       }
 
-      // delete file from media database
+      // delete file from media database (the whole batch is scanned once after the loop)
       if (!file.isSmb() && !file.isSftp()) {
-        MediaConnectionUtils.scanFiles(
-            applicationContext, files.toArray(new HybridFile[files.size()]));
-
         if (FileUtils.NOMEDIA_FILE.equals(file.getName()))
           MediaConnectionUtils.scanFile(applicationContext, file.getParent(applicationContext));
       }
@@ -127,6 +172,14 @@ public class DeleteTask
         CryptHandler handler = CryptHandler.INSTANCE;
         handler.clear(file.getPath());
       }
+
+      done++;
+      if (files.size() > 1) publishProgress(done);
+    }
+
+    if (!files.get(0).isSmb() && !files.get(0).isSftp()) {
+      MediaConnectionUtils.scanFiles(
+          applicationContext, files.toArray(new HybridFile[files.size()]));
     }
 
     return new AsyncTaskResult<>(wasDeleted);
@@ -134,6 +187,7 @@ public class DeleteTask
 
   @Override
   public void onPostExecute(AsyncTaskResult<Boolean> result) {
+    dismissProgress();
 
     if (files.size() > 0) {
       String path = files.get(0).getParent(applicationContext);
@@ -159,6 +213,16 @@ public class DeleteTask
     NotificationManager notificationManager =
         (NotificationManager) applicationContext.getSystemService(Context.NOTIFICATION_SERVICE);
     notificationManager.cancel(NotificationConstants.COPY_ID);
+  }
+
+  @Override
+  protected void onCancelled(AsyncTaskResult<Boolean> result) {
+    // deleted items are gone, so refresh the list even though the batch was stopped
+    if (result != null) {
+      onPostExecute(result);
+    } else {
+      dismissProgress();
+    }
   }
 
   private boolean doDeleteFile(@NonNull HybridFileParcelable file) throws Exception {

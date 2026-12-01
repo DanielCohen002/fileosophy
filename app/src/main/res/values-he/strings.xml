@@ -26,7 +26,6 @@
     <string name="drawer_close">סגירת תפריט הניווט</string>
     <string name="icon">סמל</string>
     <string name="apps">מנהל היישומונים</string>
-    <string name="ftp">שרת FTP</string>
     <string name="setting">הגדרות</string>
     <string name="select">בחירת פריט</string>
     <string name="press_again">ליציאה נא ללחוץ שוב</string>
@@ -297,22 +296,10 @@
     <string name="regular_expression_summary">חיפוש באמצעות ביטויים רגולריים בסגנון BASH</string>
     <string name="match_content">התאמה לתוכן החיפוש</string>
     <string name="match_content_summary">אם מופעל, הביטוי הרגולרי יותאם לשם הקובץ כולו,\n        אחרת יוכל להיות רק חלק משם הקובץ.</string>
-    <string name="start_ftp">הפעלה</string>
     <string name="stop_ftp">עצירה</string>
-    <string name="ftp_status_running">פועל</string>
-    <string name="ftp_status_not_running">לא פועל</string>
-    <string name="ftp_no_wifi">נא לוודא שהתחברת לרשת אלחוטית</string>
     <string name="domain">שם תחום</string>
     <string name="smb_share">שיתוף נתיב</string>
     <string name="invalid">%s שגוי</string>
-    <string name="ftp_notif_starting">שרת ה־FTP מופעל</string>
-    <string name="ftp_notif_starting_title">שרת FTP</string>
-    <string name="ftp_notif_title">שרת FTP של Amaze פועל</string>
-    <string name="ftp_notif_text">ב־%s</string>
-    <string name="ftp_notif_stop_server">עצירה</string>
-    <string name="ftp_port_edit_menu_title">פתחת FTP</string>
-    <string name="ftp_port_change_success">פתחת ה־FTP הוחלפה בהצלחה</string>
-    <string name="ftp_port_change_error_invalid">מספר הפתחה שנבחר אינו חוקי</string>
     <string name="primary_two_title">צבע ראשי (לשונית ימנית)</string>
     <string name="primary_two_summary">הגדרת הצבע לרכיבים גדולים של המנשק בלשונית הימנית</string>
     <string name="support_development">תמיכה בפיתוח</string>
@@ -418,21 +405,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">אין יישומים</string>
-    <string name="ftp_path">נתיב משותף</string>
-    <string name="ftp_path_hint">נתיב לשורש התיקייה המיועדת לשיתוף</string>
     <string name="change">החלפה</string>
     <string name="unknown_error">שוד ושבר, משהו השתבש!</string>
 
-    <string name="ftp_path_change_success">נתיב ה־FTP השתנה בהצלחה</string>
     <string name="ftp_path_change_error_invalid">נתיב שגוי</string>
-    <string name="ftp_status_no_connection">אין חיבור</string>
-    <string name="ftp_status_secure_connection">חיבור מאובטח</string>
-    <string name="ftp_status_title">מצב</string>
-    <string name="ftp_port">פתחה</string>
-    <string name="ftp_login">כניסה</string>
     <string name="field_empty">השדה לא יכול להישאר ריק</string>
-    <string name="ftp_timeout">זמן לתפוגת ההמתנה</string>
-    <string name="ftp_seconds">שניות</string>
     <string name="intellihide_toolbar_title">סרגל כלים עם הסתרה חכמה</string>
     <string name="intellihide_toolbar_summary">להסתיר את סרגל הכלים אוטומטית בעת גלילה</string>
     <string name="hash_sha256">SHA-256</string>
@@ -524,8 +501,6 @@
     <string name="no_bitcoin_app">נא להתקין יישומון ארנק ביטקוין</string>
     <string name="channel_name_normal">התראות Amaze</string>
     <string name="channel_description_normal">ההתראות של מנהל הקבצים Amaze</string>
-    <string name="channel_name_ftp">שרת FTP של Amaze</string>
-    <string name="channel_description_ftp">התראות שרת ה־FTP של מנהל הקבצים Amaze</string>
 
     <string name="processing">בהליכי עיבוד&amp;#8230;</string>
     <string name="failed_no_connection">טעינת הקבצים נכשלה. נא לבדוק את החיבור שלך</string>
@@ -614,8 +589,6 @@
     <string name="storage_sd_card">כרטיס SD</string>
     <string name="choose_folder">לבחור בתיקייה זו</string>
     <string name="some_files_failed_invalid_operation">חלק מהקבצים נכשלו עקב פעולה שגויה</string>
-    <string name="ftp_server_prompt_connect_to_network">התחברות לרשת או הפעלת נקודה חמה</string>
-    <string name="ftp_server_open_settings">פתיחת ההגדרות</string>
     <string name="move">העברה</string>
     <string name="select_save_location">נא לבחור מיקום לשמירה</string>
     <string name="scp_default_path">נתיב בררת מחדל (רשות)</string>
@@ -647,10 +620,8 @@
     <string name="choose_different_app">לבחור ביישומון אחר</string>
     <string name="clear_open_file">פינוי המטמון</string>
     <string name="clear_open_file_summary">מפנה את יישומוני בררת המחדל שנבחרו לפתיחת סוג הקובץ</string>
-    <string name="ftp_readonly">גישה לקריאה בלבד</string>
     <string name="legacy_listing_title">להשתמש בתצוגה מיושנת למשתמש על (root)</string>
     <string name="legacy_listing_summary">אם פעיל, ייעשה שימוש בשיטה מיושנת להצגת קבצים</string>
-    <string name="ftp_prompt_restart_server">יהיה עליך להפעיל את שרת ה־FTP מחדש כדי שהשינויים ייכנסו לתוקף.</string>
     <string name="error_permission_denied">ההרשאה נדחתה</string>
     <string name="error_archive_password_incorrect">סיסמת הארכיון שגויה.</string>
     <string name="error_archive_cannot_extract">לא ניתן לחלץ את רשומת הארכיון „%s” אל „%s”.</string>
@@ -660,16 +631,8 @@
     <string name="disable">השבתה</string>
     <string name="choose_operation">נא לבחור פעולה לביצוע</string>
     <string name="remember">לזכור לפעם הבאה</string>
-    <string name="ftp_prompt_accept_first_start_saf_access_title">הענקת גישת SAF לשרת FTP</string>
-    <string name="ftp_prompt_accept_first_start_saf_access">מאחר שזו הפעלת שרת ה־FTP הראשונה שלך והאחסון הפנימי של המכשיר שלך משמש כתיקייה משותפת, נא לאפשר ל־Amaze לגשת לאחסון דרך SAF.\n\n\n\nעליך לבצע זאת פעם אחת בלבד, עד הפעם הבא בה ייבחר מקום חדש לשיתוף.</string>
     <string name="android_data_prompt_saf_access">מאז Android 10, מערכת Android כופה הגבלות על תיקיות מסוימות ויש לגשת אליהן עם תשתית הגישה לאחסון.\n\nנא לאפשר ל־Amaze גישה לתיקייה ממנהל הקבצים של המערכת על ידי לחיצה על „לאפשר גישה”.</string>
     <string name="android_data_prompt_saf_access_title">הענקת גישת לתשתית גישה לאחסון</string>
-    <string name="ftp_preference_saf_filesystem_title">להשתמש במערכת קבצים מיושנת</string>
-    <string name="ftp_preference_saf_filesystem">יש להפעיל את זה לקבלת תמיכה בשימוש באחסון החיצוני של המכשיר בגרסאות חדשות של Android</string>
-    <string name="ftp_server_fallback_path_reset_prompt">הנתיב המשותף לשרת ה־FTP אופס לאחסון הפנימי עקב בקשתך לחזור להטמעת מערכת קבצים מיושנת. נא לבחור נתיב חדש באמצעות התפריט משמאל למעלה במקרה הצורך.</string>
-    <string name="ftp_server_reset_notify">נתיב השיתוף ב־FTP התאפס לאחסון הפנימי</string>
-    <string name="ftp_server_root_unavailable">הנתיב הנבחר דורש גישת משתמש על (root). נא להפעיל את סייר משתמש העל בהגדרות אם המכשיר שלך פרוץ (rooted).</string>
-    <string name="ftp_server_root_filesystem_warning">הנתיב הנבחר דורש גישת משתמש על (root), שמאפשרת פעולות קריאה/כתיבה בכל מערכת הקבצים של המכשיר שלך ונחשבת מסוכנת - טעויות תמימות עשויות לפגום בפעולת המכשיר שלך!\n\nלהמשיך\?</string>
     <string name="compressed_explorer_fragment_error_open_uri">שגיאה בפתיחת הכתובת „%s” לקריאה.</string>
     <string name="error_empty_archive">„%s” הוא ארכיון ריק.</string>
     <string name="error_bad_archive_without_info">הארכיון „%s” פגום</string>

@@ -26,7 +26,6 @@
     <string name="drawer_close">Navigatielade sluiten</string>
     <string name="icon">pictogram</string>
     <string name="apps">Applicatiebeheerder</string>
-    <string name="ftp">FTP–Server</string>
     <string name="setting">Instellingen</string>
     <string name="select">Item selecteren</string>
     <string name="press_again">Druk opnieuw om af te sluiten</string>
@@ -277,21 +276,9 @@
     <string name="match_content">Maak content bijpassend</string>
     <string name="match_content_summary">Als dit ingesteld is, zal een veel voorkomende expressie gepaard worden met de volledige bestandsnaam,
 Anders wordt er naar een voorval gezocht.</string>
-    <string name="start_ftp">Beginnen</string>
     <string name="stop_ftp">Stop</string>
-    <string name="ftp_status_running">Actief</string>
-    <string name="ftp_status_not_running">Niet actief</string>
-    <string name="ftp_no_wifi">Zorg ervoor dat u bent verbonden met Wi-Fi</string>
     <string name="domain">Domein</string>
     <string name="invalid">Niet geldig %s</string>
-    <string name="ftp_notif_starting">FTP server wordt gestart</string>
-    <string name="ftp_notif_starting_title">FTP Server</string>
-    <string name="ftp_notif_title">Amaze FTP Server actief</string>
-    <string name="ftp_notif_text">op %s</string>
-    <string name="ftp_notif_stop_server">STOP</string>
-    <string name="ftp_port_edit_menu_title">Kies FTP poort</string>
-    <string name="ftp_port_change_success">FTP poort succesvol veranderd</string>
-    <string name="ftp_port_change_error_invalid">Ongeldige poortnummer geselecteerd</string>
     <string name="primary_two_title">Primaire kleur (Rechter Tabblad)</string>
     <string name="primary_two_summary">Kleur instellen voor grote UI-elementen voor de juiste tabblas</string>
     <string name="support_development">Ondersteuning ontwikkeling</string>
@@ -381,13 +368,7 @@ Anders wordt er naar een voorval gezocht.</string>
     <string name="service_timer">Verstreken tijd</string>
     <string name="please_wait">Een ogenblik geduld</string>
 
-    <string name="ftp_status_no_connection">Geen verbinding</string>
-    <string name="ftp_status_secure_connection">Beveiligde verbinding</string>
-    <string name="ftp_status_title">Status</string>
-    <string name="ftp_port">Poort</string>
-    <string name="ftp_login">Inloggen</string>
     <string name="field_empty">Veld mag niet leeg zijn</string>
-    <string name="ftp_seconds">Seconden</string>
     <string name="hash_sha256">SHA-256</string>
     <!-- references 'name/size/location/hash' copied to clipboard -->
     <string name="properties_copied_clipboard">gekopieerd naar klembord</string>

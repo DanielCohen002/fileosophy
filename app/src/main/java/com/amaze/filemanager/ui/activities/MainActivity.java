@@ -52,7 +52,6 @@ import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_PASSWORD;
 import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_PORT;
 import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_PROTOCOL;
 import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_USERNAME;
-import static com.amaze.filemanager.ui.fragments.FtpServerFragment.REQUEST_CODE_SAF_FTP;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_BOOKMARKS_ADDED;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_FAB_DOWNLOADS;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_NEED_TO_SET_HOME;
@@ -125,7 +124,6 @@ import com.amaze.filemanager.ui.fragments.AppsListFragment;
 import com.amaze.filemanager.ui.fragments.CloudSheetFragment;
 import com.amaze.filemanager.ui.fragments.CloudSheetFragment.CloudConnectionCallbacks;
 import com.amaze.filemanager.ui.fragments.CompressedExplorerFragment;
-import com.amaze.filemanager.ui.fragments.FtpServerFragment;
 import com.amaze.filemanager.ui.fragments.MainFragment;
 import com.amaze.filemanager.ui.fragments.ProcessViewerFragment;
 import com.amaze.filemanager.ui.fragments.TabFragment;
@@ -179,7 +177,6 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.storage.StorageManager;
 import android.os.storage.StorageVolume;
-import android.service.quicksettings.TileService;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -379,7 +376,6 @@ public class MainActivity extends PermissionsActivity
   private static final String INTENT_ACTION_OPEN_DOWNLOADS =
       "com.amaze.filemanager.openDownloads";
   private static final String INTENT_ACTION_OPEN_HOME = "com.amaze.filemanager.openHome";
-  private static final String INTENT_ACTION_OPEN_FTP_SERVER = "com.amaze.filemanager.openFTPServer";
   private static final String INTENT_ACTION_OPEN_APP_MANAGER =
       "com.amaze.filemanager.openAppManager";
 
@@ -521,21 +517,6 @@ public class MainActivity extends PermissionsActivity
         // Commit the transaction
         transaction.commit();
         supportInvalidateOptionsMenu();
-      } else if (intent.getAction() != null
-          && (intent.getAction().equals(TileService.ACTION_QS_TILE_PREFERENCES)
-              || INTENT_ACTION_OPEN_FTP_SERVER.equals(intent.getAction()))) {
-        // tile preferences, open ftp fragment
-
-        FragmentTransaction transaction2 = getSupportFragmentManager().beginTransaction();
-        transaction2.replace(R.id.content_frame, new FtpServerFragment());
-        appBarLayout
-            .animate()
-            .translationY(0)
-            .setInterpolator(new DecelerateInterpolator(2))
-            .start();
-
-        drawer.deselectEverything();
-        transaction2.commit();
       } else if (intent.getAction() != null
           && INTENT_ACTION_OPEN_APP_MANAGER.equals(intent.getAction())) {
         FragmentTransaction transaction3 = getSupportFragmentManager().beginTransaction();
@@ -1029,19 +1010,6 @@ public class MainActivity extends PermissionsActivity
       } else {
         compressedExplorerFragment.mActionMode.finish();
       }
-    } else if (fragment instanceof FtpServerFragment) {
-      // returning back from FTP server
-      if (path != null && path.length() > 0) {
-        HybridFile file = new HybridFile(OpenMode.UNKNOWN, path);
-        file.generateMode(this);
-        if (file.isDirectory(this)) goToMain(path);
-        else {
-          goToMain(null);
-          FileUtils.openFile(new File(path), this, getPrefs());
-        }
-      } else {
-        goToMain(null);
-      }
     } else {
       goToMain(null);
     }
@@ -1225,8 +1193,7 @@ public class MainActivity extends PermissionsActivity
       invalidatePasteSnackbar(true);
       findViewById(R.id.buttonbarframe).setVisibility(View.VISIBLE);
     } else if (fragment instanceof AppsListFragment
-        || fragment instanceof ProcessViewerFragment
-        || fragment instanceof FtpServerFragment) {
+        || fragment instanceof ProcessViewerFragment) {
       appBarLayout.setExpanded(true);
       menu.findItem(R.id.sethome).setVisible(false);
       menu.findItem(R.id.clear_trash).setVisible(false);
@@ -1237,8 +1204,6 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.history).setVisible(false);
       menu.findItem(R.id.extract).setVisible(false);
       if (fragment instanceof ProcessViewerFragment) {
-        menu.findItem(R.id.sort).setVisible(false);
-      } else if (fragment instanceof FtpServerFragment) {
         menu.findItem(R.id.sort).setVisible(false);
       } else {
         menu.findItem(R.id.dsort).setVisible(false);
@@ -1865,11 +1830,6 @@ public class MainActivity extends PermissionsActivity
               mainFragment.loadlist(OTGUtil.PREFIX_OTG, false, OpenMode.OTG, true);
               drawer.closeIfNotLocked();
               if (drawer.isLocked()) drawer.onDrawerClosed();
-            } else if (requestCode == REQUEST_CODE_SAF_FTP) {
-              FtpServerFragment ftpServerFragment = (FtpServerFragment) getFragmentAtFrame();
-              ftpServerFragment.changeFTPServerPath(intent.getData().toString());
-              Toast.makeText(this, R.string.ftp_path_change_success, Toast.LENGTH_SHORT).show();
-
             } else {
               Toast.makeText(this, R.string.error, Toast.LENGTH_SHORT).show();
               // otg access not provided
@@ -2542,9 +2502,8 @@ public class MainActivity extends PermissionsActivity
   }
 
   /**
-   * Invoke {@link FtpServerFragment#changeFTPServerPath(String)} to change FTP server share path.
+   * Folder chooser callback; nothing to do beyond closing the dialog.
    *
-   * @see FtpServerFragment#changeFTPServerPath(String)
    * @see FolderChooserDialog
    * @see com.afollestad.materialdialogs.folderselector.FolderChooserDialog.FolderCallback
    * @param dialog
@@ -2552,67 +2511,7 @@ public class MainActivity extends PermissionsActivity
    */
   @Override
   public void onFolderSelection(@NonNull FolderChooserDialog dialog, @NonNull File folder) {
-    switch (dialog.getTag()) {
-      case FtpServerFragment.TAG:
-        FtpServerFragment ftpServerFragment = (FtpServerFragment) getFragmentAtFrame();
-        if (folder.exists() && folder.isDirectory()) {
-          if (FileUtils.isRunningAboveStorage(folder.getAbsolutePath())) {
-            if (!isRootExplorer()) {
-              AlertDialog.show(
-                  this,
-                  R.string.ftp_server_root_unavailable,
-                  R.string.error,
-                  android.R.string.ok,
-                  null,
-                  false);
-            } else {
-              MaterialDialog confirmDialog =
-                  GeneralDialogCreation.showBasicDialog(
-                      this,
-                      R.string.ftp_server_root_filesystem_warning,
-                      R.string.warning,
-                      android.R.string.ok,
-                      android.R.string.cancel);
-              confirmDialog
-                  .getActionButton(DialogAction.POSITIVE)
-                  .setOnClickListener(
-                      v -> {
-                        ftpServerFragment.changeFTPServerPath(folder.getPath());
-                        Toast.makeText(this, R.string.ftp_path_change_success, Toast.LENGTH_SHORT)
-                            .show();
-                        confirmDialog.dismiss();
-                      });
-              confirmDialog
-                  .getActionButton(DialogAction.NEGATIVE)
-                  .setOnClickListener(v -> confirmDialog.dismiss());
-              confirmDialog.show();
-            }
-          } else {
-            ftpServerFragment.changeFTPServerPath(folder.getPath());
-            Toast.makeText(this, R.string.ftp_path_change_success, Toast.LENGTH_SHORT).show();
-          }
-        } else {
-          // try to get parent
-          String pathParentFilePath = folder.getParent();
-          if (pathParentFilePath == null) {
-            dialog.dismiss();
-            return;
-          }
-          File pathParentFile = new File(pathParentFilePath);
-          if (pathParentFile.exists() && pathParentFile.isDirectory()) {
-            ftpServerFragment.changeFTPServerPath(pathParentFile.getPath());
-            Toast.makeText(this, R.string.ftp_path_change_success, Toast.LENGTH_SHORT).show();
-          } else {
-            // don't have access, print error
-            Toast.makeText(this, R.string.ftp_path_change_error_invalid, Toast.LENGTH_SHORT).show();
-          }
-        }
-        dialog.dismiss();
-        break;
-      default:
-        dialog.dismiss();
-        break;
-    }
+    dialog.dismiss();
   }
 
   /**

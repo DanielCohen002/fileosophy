@@ -98,6 +98,8 @@ class ReadTextFileTask(
         val externalCacheDir = textEditorActivity.externalCacheDir
 
         textEditorActivity.mainTextView.setText(value.fileContents)
+        // compare against what the view actually holds, not the raw file text
+        viewModel.original = textEditorActivity.mainTextView.text?.toString() ?: value.fileContents
 
         // file in cache, and not a root temporary file
         val isFileInCacheAndNotRoot =

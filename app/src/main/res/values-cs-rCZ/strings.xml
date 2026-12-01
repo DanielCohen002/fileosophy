@@ -26,7 +26,6 @@
     <string name="drawer_close">Zavřít navigační lištu</string>
     <string name="icon">ikona</string>
     <string name="apps">Správce Aplikací</string>
-    <string name="ftp">Server FTP</string>
     <string name="setting">Nastavení</string>
     <string name="select">Vybrat položku</string>
     <string name="press_again">Pro ukončení stiskněte znovu</string>
@@ -292,22 +291,10 @@
     <string name="regular_expression_summary">Vyhledávání pomocí regulárních výrazů ve stylu BASH</string>
     <string name="match_content">Porovnat obsah</string>
     <string name="match_content_summary">Jakmile nastavíte, regulární výraz bude porovnán s celým názvem souboru, jinak se zaměří na počet výskytů.</string>
-    <string name="start_ftp">Start</string>
     <string name="stop_ftp">Konec</string>
-    <string name="ftp_status_running">Spuštěno</string>
-    <string name="ftp_status_not_running">Není spuštěno</string>
-    <string name="ftp_no_wifi">Ujistěte se, zda jste připojeni k Wi-Fi</string>
     <string name="domain">Doména</string>
     <string name="smb_share">Sdílet cestu</string>
     <string name="invalid">Neplatné %s</string>
-    <string name="ftp_notif_starting">Spouštění serveru FTP</string>
-    <string name="ftp_notif_starting_title">Server FTP</string>
-    <string name="ftp_notif_title">FTP Server Amaze je spuštěn</string>
-    <string name="ftp_notif_text">na %s</string>
-    <string name="ftp_notif_stop_server">STOP</string>
-    <string name="ftp_port_edit_menu_title">FTP Port</string>
-    <string name="ftp_port_change_success">FTP port byl úspěšně změněn</string>
-    <string name="ftp_port_change_error_invalid">Vybráno neplatné číslo portu</string>
     <string name="primary_two_title">Primární barva (pravá karta)</string>
     <string name="primary_two_summary">Nastavte barvu pro velké prvky uživatelského rozhraní pravé katy</string>
     <string name="support_development">Podpořte vývoj</string>
@@ -412,21 +399,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">Žádné aplikace</string>
-    <string name="ftp_path">Cesta sdílení</string>
-    <string name="ftp_path_hint">Cesta ke kořenovému adresáře sdílení</string>
     <string name="change">Změnit</string>
     <string name="unknown_error">Oops, něco se pokazilo!</string>
 
-    <string name="ftp_path_change_success">FTP cesta byla úspěšně změněna</string>
     <string name="ftp_path_change_error_invalid">Neplatná cesta</string>
-    <string name="ftp_status_no_connection">Žádné připojení</string>
-    <string name="ftp_status_secure_connection">Zabezpečené připojení</string>
-    <string name="ftp_status_title">Stav</string>
-    <string name="ftp_port">Port</string>
-    <string name="ftp_login">Přihlášení</string>
     <string name="field_empty">Pole nemůže být prázdné</string>
-    <string name="ftp_timeout">Časový limit nečinnosti</string>
-    <string name="ftp_seconds">Sekundy</string>
     <string name="intellihide_toolbar_title">Inteligentně schovat nástrojovou lištu</string>
     <string name="intellihide_toolbar_summary">Automaticky schovat nástrojovou lištu během scrollování</string>
     <string name="hash_sha256">SHA-256</string>
@@ -518,8 +495,6 @@
     <string name="no_bitcoin_app">Prosím nainstalujte si aplikaci pro Bitcoin peněženku</string>
     <string name="channel_name_normal">Upozornění Amaze</string>
     <string name="channel_description_normal">Upozornění Správce souborů Amaze</string>
-    <string name="channel_name_ftp">FTP Server Amaze</string>
-    <string name="channel_description_ftp">Upozornění FTP Serveru Amaze</string>
 
     <string name="processing">Zpracovává se&amp;#8230;</string>
     <string name="failed_no_connection">Nepodařilo se načíst soubory. Prosím zkontrolujte vaše připojení.</string>
@@ -604,8 +579,6 @@
     <string name="storage_sd_card">SD karta</string>
     <string name="choose_folder">Zvolit tuto složku</string>
     <string name="some_files_failed_invalid_operation">Některé soubory se nezdařili kvůli neplatným operacím</string>
-    <string name="ftp_server_prompt_connect_to_network">Připojte se k síti nebo povolte AP</string>
-    <string name="ftp_server_open_settings">Otevřít nastavení</string>
     <string name="move">Přesunout</string>
     <string name="select_save_location">Vyberte místo k uložení</string>
     <string name="scp_default_path">Základní cesta umíštění (Nepovinné)</string>
@@ -636,11 +609,9 @@
     <string name="choose_different_app">Vybrat jinou aplikaci</string>
     <string name="clear_open_file">Vyčistit mezipaměť</string>
     <string name="clear_open_file_summary">Vyčistí vybrané aplikace pro otevírání souborů</string>
-    <string name="ftp_readonly">Přístup pouze pro čtení</string>
     <string name="legacy_listing_title">Použít starší výpis souborů pro root</string>
     <string name="legacy_listing_summary">Pokud je povoleno, používá k výpisu souborů starší metodu</string>
     <string name="error_unsupported_v5_rar">RAR archív \"%s\" je nepodporovaný RAR v5 archív.</string>
-    <string name="ftp_prompt_restart_server">Budete muset FTP server restartovat pro projevení změn.</string>
     <string name="error_permission_denied">Oprávněění odmítnuto</string>
     <string name="error_archive_password_incorrect">Nesprávné heslo archívu.</string>
     <string name="error_archive_cannot_extract">Nelze extrahovat obsah archívu \"%s\" po \"%s\".</string>
@@ -650,13 +621,7 @@
     <string name="disable">Vypnout</string>
     <string name="choose_operation">Zvolte jakou provést operaci</string>
     <string name="remember">Zapamatovat pro příště</string>
-    <string name="ftp_prompt_accept_first_start_saf_access_title">Udělit SAF přístup pro FTP server</string>
     <string name="android_data_prompt_saf_access_title">Udělit SAF přístup</string>
-    <string name="ftp_preference_saf_filesystem_title">Použít starší souborový systém</string>
-    <string name="ftp_preference_saf_filesystem">Povolte tohle nastavení pro podporu pro využívání externího úložiště na novějších verzích Android</string>
-    <string name="ftp_server_fallback_path_reset_prompt">Sdílení cesta FTP serveru byla resetována na intérní úložiště jelikož jste přepnuli zpět na starší implementaci souborového systému. Prosím vyberte novou cestu pomocí menu v pravém horním rohu podle potřeby.</string>
-    <string name="ftp_server_reset_notify">Sdílená cesta FTP serveru se resetovala na intérní úložiště</string>
-    <string name="ftp_server_root_unavailable">Zvolili jste cestu která vyžaduje root přístup. Zapněte prosím root explorer v nastavení, pokud má vaše zařízení root přístup.</string>
     <string name="compressed_explorer_fragment_error_open_uri">Chyba při otevírání URI \"%s\" pro čtení.</string>
     <string name="error_empty_archive">\"%s\" je prázdný archív.</string>
     <string name="error_bad_archive_without_info">\"%s\" je poškozený archív.</string>

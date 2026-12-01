@@ -55,6 +55,7 @@ import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.IBinder;
 import android.text.TextUtils;
+import android.text.format.Formatter;
 import android.widget.RemoteViews;
 import android.widget.Toast;
 
@@ -339,6 +340,16 @@ public class ExtractService extends AbstractProgressiveService {
               getApplicationContext(),
               extractService.getString(R.string.error_empty_archive, compressedPath));
           return true;
+        } catch (Extractor.NotEnoughSpaceNotice e) {
+          LOG.error("Not enough space to extract " + compressedPath, e);
+          AppConfig.toast(
+              getApplicationContext(),
+              extractService.getString(
+                  R.string.error_not_enough_space,
+                  new File(compressedPath).getName(),
+                  Formatter.formatFileSize(getApplicationContext(), e.required),
+                  Formatter.formatFileSize(getApplicationContext(), e.available)));
+          return false;
         } catch (Extractor.BadArchiveNotice e) {
           LOG.error("Archive " + compressedPath + " is a corrupted archive.", e);
           AppConfig.toast(

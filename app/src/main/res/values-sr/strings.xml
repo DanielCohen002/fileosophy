@@ -26,7 +26,6 @@
     <string name="drawer_close">Затвори фиоку навигације</string>
     <string name="icon">икона</string>
     <string name="apps">Апликације</string>
-    <string name="ftp">ФТП сервер</string>
     <string name="setting">Поставке</string>
     <string name="select">Изаберите ставку</string>
     <string name="press_again">Притисните опет за излаз</string>
@@ -277,20 +276,9 @@
     <string name="match_content">Поклапај садржај</string>
     <string name="match_content_summary">Ако је постављено, регуларни израз ће поклапати читав назив фајла,
 тражиће појављивања у супротном.</string>
-    <string name="start_ftp">Почни</string>
     <string name="stop_ftp">Заустави</string>
-    <string name="ftp_status_running">Покренут</string>
-    <string name="ftp_status_not_running">Није покренут</string>
-    <string name="ftp_no_wifi">Уверите се да сте повезани на бежичну мрежу</string>
     <string name="domain">Домен</string>
     <string name="invalid">Неисправно %s</string>
-    <string name="ftp_notif_starting">Покрећем ФТП сервер</string>
-    <string name="ftp_notif_starting_title">ФТП сервер</string>
-    <string name="ftp_notif_title">Амејзов ФТП сервер је покренут</string>
-    <string name="ftp_notif_text">на %s</string>
-    <string name="ftp_notif_stop_server">ЗАУСТАВИ</string>
-    <string name="ftp_port_change_success">ФТП порт успешно измењен</string>
-    <string name="ftp_port_change_error_invalid">Неисправан број порта</string>
     <string name="primary_two_title">Примарна боја (десни језичак)</string>
     <string name="primary_two_summary">Боја великих елемената УИ-ја за десни језичак</string>
     <string name="support_development">Подржите развој</string>

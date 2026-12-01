@@ -26,7 +26,6 @@
     <string name="drawer_close">Stäng navigationspanel</string>
     <string name="icon">ikon</string>
     <string name="apps">Apphanterare</string>
-    <string name="ftp">FTP-server</string>
     <string name="setting">Inställningar</string>
     <string name="select">Välj objekt</string>
     <string name="press_again">Tryck igen för att avsluta</string>
@@ -286,21 +285,9 @@
     <string name="match_content">Matcha innehåll</string>
     <string name="match_content_summary">Om satt, reguljära uttryck kommer att matchas med hela filnamn,
 kommer annars att söka efter förekomster.</string>
-    <string name="start_ftp">Starta</string>
     <string name="stop_ftp">Stopp</string>
-    <string name="ftp_status_running">Körs</string>
-    <string name="ftp_status_not_running">Körs ej</string>
-    <string name="ftp_no_wifi">Se till att du är uppkopplad via Wi-Fi</string>
     <string name="domain">Domän</string>
     <string name="invalid">Ogiltig %s</string>
-    <string name="ftp_notif_starting">FTP-server startar</string>
-    <string name="ftp_notif_starting_title">FTP-server</string>
-    <string name="ftp_notif_title">Amaze FTP-server körs</string>
-    <string name="ftp_notif_text">vid %s</string>
-    <string name="ftp_notif_stop_server">STOPP</string>
-    <string name="ftp_port_edit_menu_title">Välj FTP-port</string>
-    <string name="ftp_port_change_success">FTP-port ändrad</string>
-    <string name="ftp_port_change_error_invalid">Ogiltigt portnummer valt</string>
     <string name="primary_two_title">Primär färg (Höger flik)</string>
     <string name="primary_two_summary">Välj färg på stora UI-element på höger flik</string>
     <string name="support_development">Stöd utvecklingen</string>
@@ -401,21 +388,11 @@ kommer annars att söka efter förekomster.</string>
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">Inga appar</string>
-    <string name="ftp_path">Delad Sökväg</string>
-    <string name="ftp_path_hint">Sökväg till den katalog som ska delas</string>
     <string name="change">Ändra</string>
     <string name="unknown_error">Ojdå, något gick fel!</string>
 
-    <string name="ftp_path_change_success">FTP-sökväg ändrades</string>
     <string name="ftp_path_change_error_invalid">Ogiltig sökväg</string>
-    <string name="ftp_status_no_connection">Ingen anslutning</string>
-    <string name="ftp_status_secure_connection">Säker anslutning</string>
-    <string name="ftp_status_title">Status</string>
-    <string name="ftp_port">Port</string>
-    <string name="ftp_login">Inloggning</string>
     <string name="field_empty">Fält kan inte vara tomt</string>
-    <string name="ftp_timeout">Idle timeout</string>
-    <string name="ftp_seconds">Sekunder</string>
     <string name="intellihide_toolbar_title">Intellihide Verktygsfält</string>
     <string name="intellihide_toolbar_summary">Dölj automatiskt verktygsfältet vid skrollning</string>
     <string name="hash_sha256">SHA-256</string>
@@ -504,8 +481,6 @@ Var god öppna Amaze Moln en gång.</string>
     <string name="no_bitcoin_app">Installera en Bitcoin-plånboksapp</string>
     <string name="channel_name_normal">Amaze Notifieringar</string>
     <string name="channel_description_normal">Amaze Filhanterares Notifieringar</string>
-    <string name="channel_name_ftp">Amaze FTP-server</string>
-    <string name="channel_description_ftp">Amaze Filhanterares FTP-server Notifieringar</string>
 
     <string name="processing">Bearbetar&#8230;</string>
     <string name="failed_no_connection">Misslyckades med att ladda filer. Var god kolla anslutningen.</string>

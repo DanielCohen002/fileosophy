@@ -25,7 +25,6 @@ import android.os.Environment
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.FlakyTest
 import com.amaze.filemanager.application.AppConfig
-import com.amaze.filemanager.asynchronous.services.FtpServiceAndroidFileSystemIntegrationTest
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFile
 import com.amaze.filemanager.filesystem.Operations
@@ -118,7 +117,7 @@ open class FtpHybridFileTest {
             Schedulers.trampoline()
         }
         Environment.getExternalStorageDirectory().run {
-            FtpServiceAndroidFileSystemIntegrationTest.directories.forEach { dir ->
+            listOf(Environment.DIRECTORY_MUSIC, Environment.DIRECTORY_DOWNLOADS, Environment.DIRECTORY_DCIM, Environment.DIRECTORY_DOCUMENTS, "1/2/3/4/5/6/7").forEach { dir ->
                 File(this, dir).mkdirs()
             }
         }

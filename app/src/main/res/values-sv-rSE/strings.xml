@@ -26,7 +26,6 @@
     <string name="drawer_close">Stäng navigationsfält</string>
     <string name="icon">ikon</string>
     <string name="apps">Apphanterare</string>
-    <string name="ftp">FTP-server</string>
     <string name="setting">Inställningar</string>
     <string name="select">Välj objekt</string>
     <string name="press_again">Tryck igen för att avsluta</string>
@@ -276,20 +275,9 @@
     <string name="match_content">Matcha innehåll</string>
     <string name="match_content_summary">Om satt, reguljära uttryck kommer att matchas med hela filnamn,
 kommer annars att söka efter förekomster.</string>
-    <string name="start_ftp">Starta</string>
     <string name="stop_ftp">Stanna</string>
-    <string name="ftp_status_running">Kör</string>
-    <string name="ftp_status_not_running">Kör Ej</string>
-    <string name="ftp_no_wifi">Försäkra dig om att du är ansluten via Wi-Fi</string>
     <string name="domain">Domän</string>
     <string name="invalid">Ogiltig %s</string>
-    <string name="ftp_notif_starting">FTP-server startar</string>
-    <string name="ftp_notif_title">Amaze FTP-server kör</string>
-    <string name="ftp_notif_text">vid %s</string>
-    <string name="ftp_notif_stop_server">STANNA</string>
-    <string name="ftp_port_edit_menu_title">Välj FTP-port</string>
-    <string name="ftp_port_change_success">FTP-port ändrades</string>
-    <string name="ftp_port_change_error_invalid">Ogiltigt val av portnummer</string>
     <string name="primary_two_title">Huvudfärg (Höger Flik)</string>
     <string name="primary_two_summary">Välj färg på stora UI-element på höger flik</string>
   <string name="support_development">Stöd Utvecklingen</string>

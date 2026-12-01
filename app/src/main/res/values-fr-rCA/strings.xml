@@ -23,7 +23,6 @@
   <string name="drawer_close">Fermer le tiroir de navigation</string>
     <string name="icon">icône</string>
     <string name="apps">Gestionnaire d\'application</string>
-  <string name="ftp">Serveur FTP</string>
     <string name="setting">Préférences</string>
   <string name="select">Sélectionner un élément</string>
   <string name="press_again">Appuyer de nouveau pour quitter</string>
@@ -276,20 +275,9 @@
   <string name="match_content">Rechercher le contenu</string>
   <string name="match_content_summary">Si défini, l\'expression rationelle sera comparée avec le nom
         de fichier complet, autrement, une instance sera recherchée.</string>
-  <string name="start_ftp">Démarrer</string>
   <string name="stop_ftp">Arrêter</string>
-  <string name="ftp_status_running">Démarré</string>
-  <string name="ftp_status_not_running">Arrêté</string>
-  <string name="ftp_no_wifi">Vérifiez que vous êtes connecté au Wi-Fi</string>
   <string name="domain">Domaine</string>
   <string name="invalid">Invalide %s</string>
-  <string name="ftp_notif_starting">Le serveur FTP est en cours de démarrage</string>
-  <string name="ftp_notif_title">Le serveur FTP est en cours d\'exécution</string>
-  <string name="ftp_notif_text">À %s</string>
-  <string name="ftp_notif_stop_server">ARRÊT</string>
-  <string name="ftp_port_edit_menu_title">Choisissez le port FTP</string>
-  <string name="ftp_port_change_success">Port FTP modifié avec succès</string>
-  <string name="ftp_port_change_error_invalid">Numéro de port sélectionné invalide</string>
   <string name="primary_two_title">Couleur Primaire (Onglet Droit)</string>
   <string name="primary_two_summary">Assigner la couleur des grands ensembles de l\'IU
         pour l\'onglet de droite.</string>
@@ -390,20 +378,10 @@
   <string name="cloud_get">Téléchargez le plugin Cloud</string>
   <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
     <string name="no_applications">Aucune application</string>
-  <string name="ftp_path">Chemin d’accès partagé</string>
-  <string name="ftp_path_hint">Chemin d’accès à la racine du répertoire à partager</string>
     <string name="change">Modifier</string>
   <string name="unknown_error">Oups, une erreur c\'est produite!</string>
-  <string name="ftp_path_change_success">Chemin d’accès FTP changé avec succès</string>
   <string name="ftp_path_change_error_invalid">Chemin invalide</string>
-  <string name="ftp_status_no_connection">Aucune connexion</string>
-  <string name="ftp_status_secure_connection">Connexion sécurisée</string>
-  <string name="ftp_status_title">État</string>
-  <string name="ftp_port">Port</string>
-  <string name="ftp_login">S\'identifier</string>
   <string name="field_empty">Le champ ne peut pas être vide</string>
-  <string name="ftp_timeout">Délai d\'inactivité</string>
-  <string name="ftp_seconds">Secondes</string>
   <string name="intellihide_toolbar_title">Masquer la barre d\'outils</string>
   <string name="intellihide_toolbar_summary">Masque automatiquement la barre d\'outils lors du défilement</string>
   <string name="hash_sha256">SHA-256</string>

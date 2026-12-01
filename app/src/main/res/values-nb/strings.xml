@@ -59,9 +59,6 @@
   <string name="folder">Mappe</string>
   <string name="folderfilecount">%1$d mapper og %2$d filer</string>
   <string name="folders">Mapper</string>
-  <string name="ftp">FTP-tjener</string>
-  <string name="ftp_path">Den delte filbanen</string>
-  <string name="ftp_status_not_running">Kjører ikke</string>
   <string name="general">Generelt</string>
   <string name="gridview">Nettingsvisning</string>
   <string name="height">Høyde</string>

@@ -26,7 +26,6 @@
     <string name="drawer_close">Cerrar panel de navegación</string>
     <string name="icon">icono</string>
     <string name="apps">Administrador de aplicaciones</string>
-    <string name="ftp">Servidor FTP</string>
     <string name="setting">Ajustes</string>
     <string name="select">Seleccionar elemento</string>
     <string name="press_again">Presione nuevamente para salir</string>
@@ -292,22 +291,10 @@
     <string name="regular_expression_summary">Buscar usando una expresión regular de BASH</string>
     <string name="match_content">Buscar contenido identico</string>
     <string name="match_content_summary">Si se activa, las expresiones regulares se aplicarán al completo del nombre del archivo;\n        si no, se buscarán ocurrencias.</string>
-    <string name="start_ftp">Iniciar</string>
     <string name="stop_ftp">Parar</string>
-    <string name="ftp_status_running">Funcionando</string>
-    <string name="ftp_status_not_running">No funcionando</string>
-    <string name="ftp_no_wifi">Asegúrese de que está conectado a Wi-Fi</string>
     <string name="domain">Dominio</string>
     <string name="smb_share">Compartir ruta</string>
     <string name="invalid">Inválido%s</string>
-    <string name="ftp_notif_starting">Se está iniciando el servidor FTP</string>
-    <string name="ftp_notif_starting_title">Servidor FTP</string>
-    <string name="ftp_notif_title">Servidor FTP de Amaze funcionando</string>
-    <string name="ftp_notif_text">en %s</string>
-    <string name="ftp_notif_stop_server">PARAR</string>
-    <string name="ftp_port_edit_menu_title">Elija el puerto FTP</string>
-    <string name="ftp_port_change_success">Puerto FTB cambiado con éxito</string>
-    <string name="ftp_port_change_error_invalid">Numero de puerto invalido</string>
     <string name="primary_two_title">Color primario (pestaña derecha)</string>
     <string name="primary_two_summary">Establecer el color para los elementos de la interfaz de usuario de la pestaña derecha</string>
     <string name="support_development">Apoyar el desarrollo</string>
@@ -412,21 +399,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">No hay aplicaciones</string>
-    <string name="ftp_path">Directorio compartido</string>
-    <string name="ftp_path_hint">Ruta a la raíz del directorio para compartir</string>
     <string name="change">Cambio</string>
     <string name="unknown_error">Uyyy, algo ha salido mal!</string>
 
-    <string name="ftp_path_change_success">Directorio FTP cambiado correctamente</string>
     <string name="ftp_path_change_error_invalid">Ruta inválida</string>
-    <string name="ftp_status_no_connection">No hay conexión</string>
-    <string name="ftp_status_secure_connection">Conexión segura</string>
-    <string name="ftp_status_title">Estado</string>
-    <string name="ftp_port">Puerto</string>
-    <string name="ftp_login">Iniciar sesión</string>
     <string name="field_empty">El campo no puede estar vacio</string>
-    <string name="ftp_timeout">Tiempo de inactividad</string>
-    <string name="ftp_seconds">Segundos</string>
     <string name="intellihide_toolbar_title">Barra de herramientas Intellihide</string>
     <string name="intellihide_toolbar_summary">Barra de herramientas que se oculta automáticamente al desplaza</string>
     <string name="hash_sha256">SHA-256</string>
@@ -518,8 +495,6 @@
     <string name="no_bitcoin_app">Por favor instala un monedero de Bitcoins</string>
     <string name="channel_name_normal">Notificaciones de Amaze</string>
     <string name="channel_description_normal">Las notificaciones del explorador de archivos Amaze</string>
-    <string name="channel_name_ftp">Servidor FTP de Amaze</string>
-    <string name="channel_description_ftp">Notificaciones del servidor FTP del administrador de archivos Amaze</string>
 
     <string name="processing">Procesando&amp;#8230;</string>
     <string name="failed_no_connection">Falló al cargar archivos. Por favor chequee la conexión</string>
@@ -604,8 +579,6 @@
     <string name="storage_sd_card">Tarjeta SD</string>
     <string name="choose_folder">Elige Esta Carpeta</string>
     <string name="some_files_failed_invalid_operation">Algunos archivos fallaron debido a una operación inválida</string>
-    <string name="ftp_server_prompt_connect_to_network">Conéctese a una red o habilite un punto de acceso inalámbrico</string>
-    <string name="ftp_server_open_settings">Abrir ajustes</string>
     <string name="move">Mover</string>
     <string name="select_save_location">Seleccionar localización para guardar</string>
     <string name="scp_default_path">Ruta predeterminada (opcional) </string>
@@ -636,10 +609,8 @@
     <string name="choose_different_app">Elige una aplicación diferente</string>
     <string name="clear_open_file">Borrar caché </string>
     <string name="clear_open_file_summary">Borra las aplicaciones predeterminadas seleccionadas de apertura de archivos. </string>
-    <string name="ftp_readonly">Acceso de solo lectura</string>
     <string name="legacy_listing_title">Usar listado heredado para root</string>
     <string name="legacy_listing_summary">Si se habilita, usa el método tradicional para listar archivos</string>
-    <string name="ftp_prompt_restart_server">Necesitas reiniciar el servidor FTP para que los cambios tengan efecto.</string>
     <string name="error_permission_denied">Permiso denegado</string>
     <string name="error_archive_password_incorrect">Contraseña del archivador inválida.</string>
     <string name="error_archive_cannot_extract">No se puede extraer la entrada del archivo \"%s\" en \"%s\".</string>
@@ -649,13 +620,7 @@
     <string name="disable">Deshabilitar</string>
     <string name="choose_operation">Escoger operación a realizar</string>
     <string name="remember">Recordar para la siguiente vez</string>
-    <string name="ftp_prompt_accept_first_start_saf_access_title">Otorgar acceso SAF para el servidor FTP</string>
     <string name="android_data_prompt_saf_access_title">Otorgar acceso SAF</string>
-    <string name="ftp_preference_saf_filesystem_title">Usar sistema de archivos tradicional</string>
-    <string name="ftp_preference_saf_filesystem">Habilita esto para usar el almacenamiento externo del dispositivo en las ultimas versiones de Android</string>
-    <string name="ftp_server_fallback_path_reset_prompt">La ruta compartida del servidor FTP se ha restablecido al almacenamiento interno, ya que se está volviendo a la implementación del sistema de archivos heredado. Por favor, seleccione una nueva ruta utilizando el menú en la parte superior derecha según sea necesario.</string>
-    <string name="ftp_server_reset_notify">La ruta compartida del servidor FTP se había restablecido en el almacenamiento interno</string>
-    <string name="ftp_server_root_unavailable">Estás eligiendo una ruta que requiere acceso root. Habilita el explorador raíz en la configuración si tu dispositivo está rooteado.</string>
     <string name="compressed_explorer_fragment_error_open_uri">Error abriendo la URI \"%s\" para leer.</string>
     <string name="error_empty_archive">\"%s\" es un archivo vació.</string>
     <string name="error_bad_archive_without_info">\"%s\" es un archivo dañado.</string>

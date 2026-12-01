@@ -26,7 +26,6 @@
     <string name="drawer_close">ஊடுருவல் பட்டியை மூடு</string>
     <string name="icon">படவுரு</string>
     <string name="apps">நிரல் மேலாளர்</string>
-    <string name="ftp">எப்டீபி சேவையகம்</string>
     <string name="setting">அமைப்புகள்</string>
     <string name="select">தேர்ந்தெடு</string>
     <string name="press_again">வெளியேற மீண்டும் அழுத்தவும்</string>
@@ -278,21 +277,9 @@
     <string name="match_content">தகவலை பொருத்திப்பார்</string>
     <string name="match_content_summary">அமைத்தால், வழக்கமான உச்சரிப்பு கோப்பின் பெயருடன் பொருத்திப்பார்க்கப்படும்,
         இல்லையேல் வேறுமாதிரி செயல்படும்.</string>
-    <string name="start_ftp">தொடங்கு</string>
     <string name="stop_ftp">நிறுத்து</string>
-    <string name="ftp_status_running">இயங்குகிறது</string>
-    <string name="ftp_status_not_running">இயங்கவில்லை</string>
-    <string name="ftp_no_wifi">நீங்கள் வைபை உடன் இணைத்து உள்ளதா என உறுதிசெய்யவும்</string>
     <string name="domain">டொமைன்</string>
     <string name="invalid">தவறான %s</string>
-    <string name="ftp_notif_starting">எப்டிபி சேவையகம் தொடங்குகிறது</string>
-    <string name="ftp_notif_starting_title">எப்டீபி சேவையகம்</string>
-    <string name="ftp_notif_title">அமேஸ் எப்டிபி சேவையகம் இயங்கிக்கொண்டு இருக்கிறது</string>
-    <string name="ftp_notif_text">%s யில்</string>
-    <string name="ftp_notif_stop_server">நிறுத்து</string>
-    <string name="ftp_port_edit_menu_title">FTP port ஐ தேர்ந்த்தேடு</string>
-    <string name="ftp_port_change_success">FTP PORT வெற்றிகரமாக மாற்றப்பபட்டது</string>
-    <string name="ftp_port_change_error_invalid">தகுதியற்ற போர்ட் எண் தேர்வுசெய்யப்பட்டது</string>
     <string name="primary_two_title">முதன்மை வண்ணம் (வலது தாவல்)</string>
     <string name="primary_two_summary">வலது தாவலின் பெரிய இடைமுக கூறுகளுக்கு வண்ணத்தை அமைக்க</string>
     <string name="support_development">வளர்ச்சிக்கு ஆதரவு</string>

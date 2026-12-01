@@ -119,6 +119,7 @@ class RarExtractor(
             }
 
             if (fileHeaders.isNotEmpty()) {
+                ensureFreeSpace(totalBytes)
                 listener.onStart(totalBytes, fileHeaders[0].fileName)
                 fileHeaders.forEach { entry ->
                     if (!listener.isCancelled) {
@@ -166,15 +167,15 @@ class RarExtractor(
            CRC is compared against the one stored in archive. So we can only rely on verifying CRC
            during extracting
          */
-        val inputStream = BufferedInputStream(rarFile.getInputStream(entry))
+        val inputStream = BufferedInputStream(rarFile.getInputStream(entry), EXTRACT_BUFFER_SIZE)
         val outputStream =
             CheckedOutputStream(
-                BufferedOutputStream(FileUtil.getOutputStream(outputFile, context)),
+                BufferedOutputStream(FileUtil.getOutputStream(outputFile, context), EXTRACT_BUFFER_SIZE),
                 CRC32(),
             )
         try {
             var len: Int
-            val buf = ByteArray(GenericCopyUtil.DEFAULT_BUFFER_SIZE)
+            val buf = ByteArray(EXTRACT_BUFFER_SIZE)
             while (inputStream.read(buf).also { len = it } != -1) {
                 if (!listener.isCancelled) {
                     outputStream.write(buf, 0, len)

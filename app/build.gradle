@@ -29,8 +29,8 @@ android {
         applicationId "app.fileosophy.files"
         minSdkVersion libs.versions.minSdk.get().toInteger()
         targetSdkVersion libs.versions.targetSdk.get().toInteger()
-        versionCode 181
-        versionName "1.14.3"
+        versionCode 182
+        versionName "1.14.4"
         multiDexEnabled true
 
         vectorDrawables.useSupportLibrary = true
@@ -202,9 +202,9 @@ dependencies {
     implementation libs.materialdialogs.core
     implementation libs.materialdialogs.commons
 
-    implementation libs.apache.mina.core
-    implementation libs.apache.ftpserver.ftplet.api
-    implementation libs.apache.ftpserver.core
+    testImplementation libs.apache.mina.core
+    testImplementation libs.apache.ftpserver.ftplet.api
+    testImplementation libs.apache.ftpserver.core
 
     implementation libs.libsu.core
     implementation libs.libsu.io

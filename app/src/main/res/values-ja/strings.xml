@@ -26,7 +26,6 @@
     <string name="drawer_close">ナビゲーションドロワーを閉じる</string>
     <string name="icon">アイコン</string>
     <string name="apps">アプリマネージャー</string>
-    <string name="ftp">FTP サーバー</string>
     <string name="setting">設定</string>
     <string name="select">アイテムを選択</string>
     <string name="press_again">もう一度押すと終了します</string>
@@ -289,22 +288,10 @@
     <string name="match_content">一致コンテンツ</string>
     <string name="match_content_summary">設定した場合、正規表現はファイル名全体と照合されます、
 それ以外の場合は、出現のたび検索します。</string>
-    <string name="start_ftp">開始</string>
     <string name="stop_ftp">停止</string>
-    <string name="ftp_status_running">実行中</string>
-    <string name="ftp_status_not_running">実行していません</string>
-    <string name="ftp_no_wifi">Wi-Fi に接続していることを確認してください</string>
     <string name="domain">ドメイン</string>
     <string name="smb_share">共有する場所</string>
     <string name="invalid">無効な %s</string>
-    <string name="ftp_notif_starting">FTP サーバーは開始しています</string>
-    <string name="ftp_notif_starting_title">FTP サーバー</string>
-    <string name="ftp_notif_title">Amaze FTP サーバーは実行中</string>
-    <string name="ftp_notif_text">%s に</string>
-    <string name="ftp_notif_stop_server">停止</string>
-    <string name="ftp_port_edit_menu_title">FTP ポートを選択</string>
-    <string name="ftp_port_change_success">FTP ポートを正常に変更しました</string>
-    <string name="ftp_port_change_error_invalid">選択されたポート番号が正しくありません</string>
     <string name="primary_two_title">プライマリー色 (右タブ)</string>
     <string name="primary_two_summary">右タブの大きな UI エレメントに色を設定します</string>
     <string name="support_development">開発をサポート</string>
@@ -409,21 +396,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">アプリケーションなし</string>
-    <string name="ftp_path">共有パス</string>
-    <string name="ftp_path_hint">共有するディレクトリのルートへのパス</string>
     <string name="change">変更</string>
     <string name="unknown_error">不具合が発生しました</string>
 
-    <string name="ftp_path_change_success">FTP パスが正常に変更された</string>
     <string name="ftp_path_change_error_invalid">無効なパス</string>
-    <string name="ftp_status_no_connection">ネットワーク接続なし</string>
-    <string name="ftp_status_secure_connection">安全な接続</string>
-    <string name="ftp_status_title">ステータス</string>
-    <string name="ftp_port">ポート</string>
-    <string name="ftp_login">ログイン</string>
     <string name="field_empty">フィールドを空白にすることはできません</string>
-    <string name="ftp_timeout">アイドル・タイムアウト</string>
-    <string name="ftp_seconds">秒</string>
     <string name="intellihide_toolbar_title">ツールバーを自動的に隠す</string>
     <string name="intellihide_toolbar_summary">スクロールしながらツールバーを非表示する</string>
     <string name="hash_sha256">SHAー256</string>
@@ -510,8 +487,6 @@
     <string name="no_bitcoin_app">ビットコインウォレットアプリをインストールしてください</string>
     <string name="channel_name_normal">Amaze 通知</string>
     <string name="channel_description_normal">Amaze ファイルマネージャーの通知</string>
-    <string name="channel_name_ftp">Amaze FTP サーバー</string>
-    <string name="channel_description_ftp">Amaze ファイルマネージャー FTPサーバーの通知</string>
 
     <string name="processing">処理中…</string>
     <string name="failed_no_connection">ファイルをロードできません。ネットワーク接続を確認してください。</string>
@@ -591,8 +566,6 @@
     <!-- Storage description for a generic SD card. [CHAR LIMIT=NONE] -->
     <string name="storage_sd_card">SD カード</string>
     <string name="choose_folder">このフォルダーを選択</string>
-    <string name="ftp_server_prompt_connect_to_network">ネットワークに接続し、またはAPを有効にする</string>
-    <string name="ftp_server_open_settings">設定を開く</string>
     <string name="move">移動する</string>
     <string name="select_save_location">保存先を選ぶ</string>
     <string name="scp_default_path">既定のパス（オプション）</string>

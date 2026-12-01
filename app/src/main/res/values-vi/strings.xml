@@ -26,7 +26,6 @@
     <string name="drawer_close">Thoát ngăn kéo điều hướng</string>
     <string name="icon">biểu tượng</string>
     <string name="apps">Quản lý ứng dụng</string>
-    <string name="ftp">Máy chủ FTP</string>
     <string name="setting">Thiết lập</string>
     <string name="select">Chọn mục</string>
     <string name="press_again">Nhấn lần nữa để thoát</string>
@@ -288,22 +287,10 @@
     <string name="match_content">Khớp nội dung</string>
     <string name="match_content_summary">Nếu đặt, cú pháp thường dùng sẽ được xuất hiện với toàn bộ tên tệp tin,
         sẽ xem xét cho sự xuất hiện khác.</string>
-    <string name="start_ftp">Bắt đầu</string>
     <string name="stop_ftp">Ngừng</string>
-    <string name="ftp_status_running">Đang chạy</string>
-    <string name="ftp_status_not_running">Chưa chạy</string>
-    <string name="ftp_no_wifi">Hãy chắc rằng bạn đã kết nối đến Wi-Fi</string>
     <string name="domain">Tên miền</string>
     <string name="smb_share">Chia sẻ đường dẫn</string>
     <string name="invalid">Không hợp lệ %s</string>
-    <string name="ftp_notif_starting">Máy chủ FTP đang bắt đầu</string>
-    <string name="ftp_notif_starting_title">Máy chủ FTP</string>
-    <string name="ftp_notif_title">Máy chủ FTP Amaze đang chạy</string>
-    <string name="ftp_notif_text">tại %s</string>
-    <string name="ftp_notif_stop_server">Ngừng</string>
-    <string name="ftp_port_edit_menu_title">Chọn công FTP</string>
-    <string name="ftp_port_change_success">Thay đổi cổng FTP thành công</string>
-    <string name="ftp_port_change_error_invalid">Đã chọn số cổng không hợp lệ</string>
     <string name="primary_two_title">Màu nguyên thủy (Thẻ phải)</string>
     <string name="primary_two_summary">Đặt màu sắc cho các yếu tố UI lớn cho các thẻ bên phải</string>
     <string name="support_development">Ủng hộ phát triển</string>
@@ -408,21 +395,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">Không có ứng dụng nào</string>
-    <string name="ftp_path">Đường dẫn được chia sẻ</string>
-    <string name="ftp_path_hint">Đường dẫn đến thư mục gốc để chia sẻ</string>
     <string name="change">Thay đổi</string>
     <string name="unknown_error">Oops, đã xảy ra lỗi!</string>
 
-    <string name="ftp_path_change_success">Đường dẫn FTP đã thay đổi thành công</string>
     <string name="ftp_path_change_error_invalid">Đường dẫn không hợp lệ</string>
-    <string name="ftp_status_no_connection">Không có kết nối</string>
-    <string name="ftp_status_secure_connection">Kết nối an toàn</string>
-    <string name="ftp_status_title">Trạng thái</string>
-    <string name="ftp_port">Cổng</string>
-    <string name="ftp_login">Đăng nhập</string>
     <string name="field_empty">Trường không được để trống</string>
-    <string name="ftp_timeout">Thời gian chờ đã hết</string>
-    <string name="ftp_seconds">Giây</string>
     <string name="intellihide_toolbar_title">Thanh công cụ Intellihide</string>
     <string name="intellihide_toolbar_summary">Tự động ẩn thanh công cụ khi cuộn</string>
     <string name="hash_sha256">SHA-256</string>
@@ -517,8 +494,6 @@
     <string name="no_bitcoin_app">Vui lòng cài đặt một ứng dụng Ví Bitcoin</string>
     <string name="channel_name_normal">Thông báo từ Amaze</string>
     <string name="channel_description_normal">Thông báo từ Amaze File Manager</string>
-    <string name="channel_name_ftp">Máy chủ FTP Amaze</string>
-    <string name="channel_description_ftp">Thông báo từ Máy chủ FTP Amaze File Manager </string>
 
     <string name="processing">Đang xử lí&#8230;</string>
     <string name="failed_no_connection">Không tải được tệp. Vui lòng kiểm tra kết nối của bạn.</string>
@@ -599,8 +574,6 @@
     <string name="storage_sd_card">Thẻ nhớ SD</string>
     <string name="choose_folder">Chọn thư mục này</string>
     <string name="some_files_failed_invalid_operation">Một số tệp không thành công do thao tác không hợp lệ</string>
-    <string name="ftp_server_prompt_connect_to_network">Kết nối với mạng hoặc bật AP</string>
-    <string name="ftp_server_open_settings">Mở cài đặt</string>
     <string name="move">Di chuyển</string>
     <string name="select_save_location">Chọn vị trí để lưu</string>
     <string name="scp_default_path">Đường dẫn mặc định (Tùy chọn)</string>
@@ -632,10 +605,8 @@
     <string name="choose_different_app">Chọn ứng dụng khác</string>
     <string name="clear_open_file">Dọn cache</string>
     <string name="clear_open_file_summary">Xóa các ứng dụng mở tệp mặc định đã chọn</string>
-    <string name="ftp_readonly">Truy cập chỉ đọc</string>
     <string name="legacy_listing_title">Sử dụng danh sách cũ cho root</string>
     <string name="legacy_listing_summary">Nếu được bật, sẽ sử dụng phương pháp cũ để liệt kê các tệp</string>
-    <string name="ftp_prompt_restart_server">Bạn sẽ cần khởi động lại máy chủ FTP để các thay đổi có hiệu lực.</string>
     <string name="error_permission_denied">Quyền bị từ chối</string>
     <string name="error_archive_password_incorrect">Mật khẩu lưu trữ sai.</string>
     <string name="error_archive_cannot_extract">Không thể giải nén mục nhập lưu trữ \"%s\" đến \"%s\".</string>
@@ -645,15 +616,8 @@
     <string name="disable">Vô hiệu hóa</string>
     <string name="choose_operation">Chọn thao tác để thực hiện</string>
     <string name="remember">Nhớ cho lần sau</string>
-    <string name="ftp_prompt_accept_first_start_saf_access_title">Cấp quyền truy cập SAF cho máy chủ FTP</string>
-    <string name="ftp_prompt_accept_first_start_saf_access">Vì đây là lần đầu tiên bạn chạy máy chủ FTP và bạn đang sử dụng bộ nhớ trong của thiết bị làm thư mục chia sẻ, vui lòng cho phép Amaze truy cập bộ nhớ bằng SAF.\n\n
-
-Bạn chỉ cần làm điều này một lần cho đến lần tiếp theo bạn chọn một vị trí mới để chia sẻ.</string>
     <string name="android_data_prompt_saf_access">Kể từ Android 10, Android đã áp đặt các hạn chế đối với một số thư mục nhất định và họ cần truy cập bằng Storage Access Framework.\n\nVui lòng cho phép Amaze truy cập vào thư mục từ trình quản lý tệp của hệ thống bằng cách nhấn vào \"Cho phép truy cập\".</string>
     <string name="android_data_prompt_saf_access_title">Cấp quyền truy cập SAF</string>
-    <string name="ftp_preference_saf_filesystem_title">Sử dụng filesystem cũ</string>
-    <string name="ftp_preference_saf_filesystem">Bật tính năng này để được hỗ trợ sử dụng bộ nhớ ngoài của thiết bị trên các phiên bản Android mới hơn</string>
-    <string name="ftp_server_fallback_path_reset_prompt">Đường dẫn chia sẻ của máy chủ FTP đã được đặt lại thành bộ nhớ trong khi bạn đang chuyển về triển khai filesystem cũ. Vui lòng chọn một đường dẫn mới bằng cách sử dụng menu ở trên cùng bên phải nếu cần.</string>
     <string name="compressed_explorer_fragment_error_open_uri">Lỗi khi mở URI \"%s\" để đọc.</string>
     <string name="error_empty_archive">\"%s\" là một tệp lưu trữ trống.</string>
     <string name="security_error">Tập tin không thể được mở bằng ứng dụng này</string>

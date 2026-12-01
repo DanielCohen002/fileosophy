@@ -26,7 +26,6 @@
     <string name="drawer_close">Затваряне на панела за навигация</string>
     <string name="icon">икона</string>
     <string name="apps">Мениджър приложения</string>
-    <string name="ftp">FTP сървър</string>
     <string name="setting">Настройки</string>
     <string name="select">Избери елемент</string>
     <string name="press_again">Натиснете отново, за изход</string>
@@ -238,21 +237,9 @@
     <string name="advanced_search">Разширено търсене</string>
     <string name="regular_expression">Регулярен израз</string>
     <string name="regular_expression_summary">Търсене с използване на Bash-style регулярен израз</string>
-    <string name="start_ftp">Начало</string>
     <string name="stop_ftp">Стоп</string>
-    <string name="ftp_status_running">Изпълнява се</string>
-    <string name="ftp_status_not_running">Не се изпълнява</string>
-    <string name="ftp_no_wifi">Уверете се, че сте свързани с Wi-Fi</string>
     <string name="domain">Домейн</string>
     <string name="invalid">Невалиден %s</string>
-    <string name="ftp_notif_starting">FTP сървърът стартира</string>
-    <string name="ftp_notif_starting_title">FTP сървър</string>
-    <string name="ftp_notif_title">Amaze FTP сървърът работи</string>
-    <string name="ftp_notif_text">в %s</string>
-    <string name="ftp_notif_stop_server">Стоп</string>
-    <string name="ftp_port_edit_menu_title">FTP порт</string>
-    <string name="ftp_port_change_success">FTP порта е променен успешно</string>
-    <string name="ftp_port_change_error_invalid">Невалиден номер на порт е избран</string>
     <string name="primary_two_title">Основен цвят (десен раздел)</string>
     <string name="support_development">Подкрепете разработката</string>
     <string name="report_bugs_title">Докладвайте грешка</string>
@@ -341,19 +328,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">Няма приложения</string>
-    <string name="ftp_path">Споделен път</string>
     <string name="change">Промени</string>
     <string name="unknown_error">Опа нещо се обърка!</string>
 
-    <string name="ftp_path_change_success">FTP път е променен успешно</string>
     <string name="ftp_path_change_error_invalid">Невалиден път</string>
-    <string name="ftp_status_no_connection">Няма връзка</string>
-    <string name="ftp_status_secure_connection">Защитена връзка</string>
-    <string name="ftp_status_title">Статус</string>
-    <string name="ftp_port">Порт</string>
-    <string name="ftp_login">Вход</string>
     <string name="field_empty">Полето не може да бъде празно</string>
-    <string name="ftp_seconds">Секунди</string>
     <string name="intellihide_toolbar_summary">Автоматично скриване на лентата с инструменти докато превъртате</string>
     <string name="hash_sha256">SHA-256</string>
     <!-- references 'name/size/location/hash' copied to clipboard -->

@@ -26,7 +26,6 @@
     <string name="drawer_close">关闭抽屉式导航栏</string>
     <string name="icon">图标</string>
     <string name="apps">应用管理</string>
-    <string name="ftp">FTP 服务器</string>
     <string name="setting">设置</string>
     <string name="select">请选择</string>
     <string name="press_again">再次点击退出</string>
@@ -290,22 +289,10 @@
     <string name="regular_expression_summary">使用 BASH 风格的正则表达式搜索</string>
     <string name="match_content">匹配到的内容</string>
     <string name="match_content_summary">启用此选项后，正则表达式将匹配整个文件名，否则将进行一般查找。</string>
-    <string name="start_ftp">开始</string>
     <string name="stop_ftp">停止</string>
-    <string name="ftp_status_running">正在运行</string>
-    <string name="ftp_status_not_running">没有运行</string>
-    <string name="ftp_no_wifi">请确保您已连接上可用的 Wi-Fi</string>
     <string name="domain">域名</string>
     <string name="smb_share">分享路径</string>
     <string name="invalid">无效的 %s</string>
-    <string name="ftp_notif_starting">FTP 服务器正在启动中</string>
-    <string name="ftp_notif_starting_title">FTP 服务器</string>
-    <string name="ftp_notif_title">Amaze FTP 服务器已启动</string>
-    <string name="ftp_notif_text">位于 %s</string>
-    <string name="ftp_notif_stop_server">停止</string>
-    <string name="ftp_port_edit_menu_title">选择 FTP 端口</string>
-    <string name="ftp_port_change_success">FTP 端口更改成功</string>
-    <string name="ftp_port_change_error_invalid">选定的端口无效</string>
     <string name="primary_two_title">主色调（右侧面板）</string>
     <string name="primary_two_summary">设置右侧面板大部分控件的颜色</string>
     <string name="support_development">协助开发</string>
@@ -410,21 +397,11 @@
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">没有应用程序</string>
-    <string name="ftp_path">共享路径</string>
-    <string name="ftp_path_hint">共享目录的根路径</string>
     <string name="change">更改</string>
     <string name="unknown_error">出错了！</string>
 
-    <string name="ftp_path_change_success">FTP 路径更改成功</string>
     <string name="ftp_path_change_error_invalid">路径无效</string>
-    <string name="ftp_status_no_connection">无连接</string>
-    <string name="ftp_status_secure_connection">安全连接</string>
-    <string name="ftp_status_title">状态</string>
-    <string name="ftp_port">端口</string>
-    <string name="ftp_login">登录</string>
     <string name="field_empty">字段不能为空</string>
-    <string name="ftp_timeout">超时设置</string>
-    <string name="ftp_seconds">秒</string>
     <string name="intellihide_toolbar_title">自动隐藏工具栏</string>
     <string name="intellihide_toolbar_summary">页面滚动时自动隐藏工具栏</string>
     <string name="hash_sha256">SHA-256</string>
@@ -516,8 +493,6 @@
     <string name="no_bitcoin_app">请安装比特币钱包</string>
     <string name="channel_name_normal">Amaze 通知</string>
     <string name="channel_description_normal">Amaze 文件管理器的通知</string>
-    <string name="channel_name_ftp">Amaze FTP 服务器</string>
-    <string name="channel_description_ftp">Amaze 的 FTP 服务器的通知</string>
 
     <string name="processing">正在处理中&amp;#8230;</string>
     <string name="failed_no_connection">无法加载文件，请查看连接是否有效</string>
@@ -602,8 +577,6 @@
     <string name="storage_sd_card">安全数据卡</string>
     <string name="choose_folder">选择此文件夹</string>
     <string name="some_files_failed_invalid_operation">操作无效，部分文件执行失败</string>
-    <string name="ftp_server_prompt_connect_to_network">连接到网络，或者连接到一个可用的无限网络访问接入点</string>
-    <string name="ftp_server_open_settings">打开设置</string>
     <string name="move">移动</string>
     <string name="select_save_location">选择保存位置</string>
     <string name="scp_default_path">默认路径（可选）</string>
@@ -634,10 +607,8 @@
     <string name="choose_different_app">选择不同的应用程序</string>
     <string name="clear_open_file">清除缓存</string>
     <string name="clear_open_file_summary">清除默认打开方式</string>
-    <string name="ftp_readonly">只读访问权限</string>
     <string name="legacy_listing_title">对根目录使用传统的文件列表方式</string>
     <string name="legacy_listing_summary">启用后，将使用传统方法列出文件</string>
-    <string name="ftp_prompt_restart_server">需要您重启 FTP 服务器，以使新设定生效。</string>
     <string name="error_unsupported_rar_version">尚不支持RAR 压缩文件\"%s\"，因为它是最新的 RAR格式。</string>
     <string name="error_permission_denied">拒绝许可</string>
     <string name="error_archive_password_incorrect">解压密码有误</string>
@@ -648,13 +619,7 @@
     <string name="disable">停用</string>
     <string name="choose_operation">选择要执行的操作</string>
     <string name="remember">记住下次操作</string>
-    <string name="ftp_prompt_accept_first_start_saf_access_title">从存储访问框架获取权限，以提供给文件传输协议服务器</string>
     <string name="android_data_prompt_saf_access_title">从存储访问框架获取权限</string>
-    <string name="ftp_preference_saf_filesystem_title">使用传统文件系统</string>
-    <string name="ftp_preference_saf_filesystem">启用此功能，进而可以在新版本的安卓系统上使用外部存储</string>
-    <string name="ftp_server_fallback_path_reset_prompt">由于您正在切换回旧版的文件系统的实现方式，FTP 服务器的共享路径已经被重新设定为内部存储。请您根据自身需求，通过右上角的菜单选择新路径。</string>
-    <string name="ftp_server_reset_notify">FTP 服务器的共享路径已被重置为内部存储</string>
-    <string name="ftp_server_root_unavailable">访问当前路径需要 Root 权限。如果您的设备已获取 Root 权限，请在设置中启用根目录浏览器功能</string>
     <string name="compressed_explorer_fragment_error_open_uri">读取 URI \"%s\" 时发生错误。</string>
     <string name="error_empty_archive">压缩文件 \"%s\" 是空的。</string>
     <string name="error_bad_archive_without_info">压缩文件 \"%s\" 已损坏。</string>

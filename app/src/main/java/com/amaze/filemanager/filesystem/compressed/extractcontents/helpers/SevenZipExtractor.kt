@@ -93,6 +93,7 @@ class SevenZipExtractor(
             if (firstName == null) {
                 throw EmptyArchiveNotice()
             }
+            ensureFreeSpace(totalBytes)
             listener.onStart(totalBytes, firstName)
             var entry: SevenZArchiveEntry?
             while (sevenzFile.nextEntry.also { entry = it } != null) {
@@ -127,8 +128,8 @@ class SevenZipExtractor(
             MakeDirectoryOperation.mkdir(outputFile.parentFile, context)
         }
         FileUtil.getOutputStream(outputFile, context)?.let { fileOutputStream ->
-            BufferedOutputStream(fileOutputStream).runCatching {
-                val content = ByteArray(GenericCopyUtil.DEFAULT_BUFFER_SIZE)
+            BufferedOutputStream(fileOutputStream, EXTRACT_BUFFER_SIZE).runCatching {
+                val content = ByteArray(EXTRACT_BUFFER_SIZE)
                 var progress: Long = 0
                 while (progress < entry.size) {
                     var length: Int
@@ -137,8 +138,8 @@ class SevenZipExtractor(
                         sevenzFile.read(
                             content,
                             0,
-                            if (bytesLeft > GenericCopyUtil.DEFAULT_BUFFER_SIZE) {
-                                GenericCopyUtil.DEFAULT_BUFFER_SIZE
+                            if (bytesLeft > content.size) {
+                                content.size
                             } else {
                                 bytesLeft
                             },

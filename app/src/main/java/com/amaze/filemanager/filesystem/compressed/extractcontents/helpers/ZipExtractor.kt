@@ -69,6 +69,7 @@ class ZipExtractor(
                 }
             }
             if (entriesToExtract.isNotEmpty()) {
+                ensureFreeSpace(totalBytes)
                 listener.onStart(totalBytes, entriesToExtract[0].fileName)
                 for (entry in entriesToExtract) {
                     if (!listener.isCancelled) {
@@ -145,11 +146,11 @@ class ZipExtractor(
         outputFile: File,
         outputDir: String,
     ) {
-        BufferedInputStream(zipFile.getInputStream(entry)).use { inputStream ->
+        BufferedInputStream(zipFile.getInputStream(entry), EXTRACT_BUFFER_SIZE).use { inputStream ->
             FileUtil.getOutputStream(outputFile, context)?.let { fileOutputStream ->
-                BufferedOutputStream(fileOutputStream).run {
+                BufferedOutputStream(fileOutputStream, EXTRACT_BUFFER_SIZE).run {
                     var len: Int
-                    val buf = ByteArray(GenericCopyUtil.DEFAULT_BUFFER_SIZE)
+                    val buf = ByteArray(EXTRACT_BUFFER_SIZE)
                     while (inputStream.read(buf).also { len = it } != -1) {
                         if (!listener.isCancelled) {
                             write(buf, 0, len)
