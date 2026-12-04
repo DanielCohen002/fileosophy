@@ -107,7 +107,7 @@ public class ThemedActivity extends PreferenceActivity {
   /**
    * Apply system bar insets as padding on the content view to handle Android 15+ edge-to-edge
    * enforcement. This ensures content is laid out below the status bar and above the navigation
-   * bar.
+   * bar and the on-screen keyboard.
    */
   private void setupEdgeToEdgeInsets() {
     if (SDK_INT >= 35) {
@@ -116,7 +116,10 @@ public class ThemedActivity extends PreferenceActivity {
         ViewCompat.setOnApplyWindowInsetsListener(
             contentView,
             (v, windowInsets) -> {
-              Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+              // ime is included so the keyboard resizes content instead of covering it
+              Insets insets =
+                  windowInsets.getInsets(
+                      WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
               v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
               return WindowInsetsCompat.CONSUMED;
             });
