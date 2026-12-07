@@ -203,8 +203,10 @@ public class DeleteTask
           new Intent(TAG_INTENT_FILTER_GENERAL)
               .putParcelableArrayListExtra(TAG_INTENT_FILTER_FAILED_OPS, files));
     } else if (compressedExplorerFragment == null) {
-      offerUndo();
-      AppConfig.toast(applicationContext, R.string.done);
+      // the undo banner already confirms the delete
+      if (!offerUndo()) {
+        AppConfig.toast(applicationContext, R.string.done);
+      }
     }
 
     if (compressedExplorerFragment != null) {
@@ -218,8 +220,8 @@ public class DeleteTask
   }
 
   /** Offers to bring back the files that really went to the trash bin. */
-  private void offerUndo() {
-    if (doDeletePermanently) return;
+  private boolean offerUndo() {
+    if (doDeletePermanently) return false;
     ArrayList<String> binned = new ArrayList<>();
     for (HybridFileParcelable file : files) {
       if (OpenMode.FILE.equals(file.getMode()) && file.canMoveToBin()) {
@@ -227,6 +229,7 @@ public class DeleteTask
       }
     }
     UndoManager.INSTANCE.offerUndoDelete(applicationContext, binned);
+    return !binned.isEmpty();
   }
 
   @Override

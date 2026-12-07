@@ -892,8 +892,8 @@
     <string name="undo_failed">Could not undo</string>
     <string name="show_old_media">Show Old media in settings</string>
     <string name="old_media_summary">Images, videos and audio not modified in over a year</string>
-    <string name="clear_trash">Clear trash</string>
-    <string name="clear_trash_title">Clear trash?</string>
+    <string name="clear_trash">Empty trash</string>
+    <string name="clear_trash_title">Empty trash?</string>
     <string name="question_clear_trash">Permanently delete everything in the trash bin?</string>
     <string name="delete_permanently_checkbox">Delete Permanently</string>
     <string name="restore">Restore</string>

@@ -179,7 +179,6 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     }
     return dragSelectController;
   }
-  private static final int FUZZYNESS_FACTOR = 4;
   private final boolean isGrid;
 
   @IntDef({VIEW_GENERIC, VIEW_PICTURE, VIEW_APK, VIEW_THUMB})
@@ -327,144 +326,6 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     }
     invalidateSelection();
     invalidateActionMode();
-  }
-
-  public void toggleInverse(String path) {
-    int i = path.equals("/") || !getBoolean(PREFERENCE_SHOW_GOBACK_BUTTON) ? 0 : 1;
-
-    for (; i < getItemsDigested().size(); i++) {
-      ListItem item = getItemsDigested().get(i);
-      if (item.getChecked() != ListItem.CHECKED) {
-        item.setChecked(true);
-        notifyItemChanged(i);
-      } else if (item.getChecked() == ListItem.CHECKED) {
-        item.setChecked(false);
-        notifyItemChanged(i);
-      }
-    }
-    invalidateSelection();
-    invalidateActionMode();
-  }
-
-  public void toggleSameTypes() {
-    ArrayList<Integer> checkedItemsIndexes = getCheckedItemsIndex();
-    for (int i = 0; i < checkedItemsIndexes.size(); i++) {
-      ListItem selectedItem = getItemsDigested().get(checkedItemsIndexes.get(i));
-
-      if (!selectedItem.specialTypeHasFile()) {
-        continue;
-      }
-
-      LayoutElementParcelable selectedElement = selectedItem.requireLayoutElementParcelable();
-      for (int z = 0; z < getItemsDigested().size(); z++) {
-        ListItem currentItem = getItemsDigested().get(z);
-        if (!currentItem.specialTypeHasFile()) {
-          // header type list item ('Files' / 'Folders')
-          continue;
-        }
-
-        LayoutElementParcelable currentElement = currentItem.requireLayoutElementParcelable();
-        if (selectedElement.isDirectory || currentElement.isDirectory) {
-          if (selectedElement.isDirectory && currentElement.isDirectory) {
-            if (currentItem.getChecked() != ListItem.CHECKED) {
-              currentItem.setChecked(true);
-              notifyItemChanged(z);
-            }
-          }
-        } else {
-          String mimeTypeCurrentItem = MimeTypes.getExtension(currentElement.desc);
-          String mimeTypeSelectedElement = MimeTypes.getExtension(selectedElement.desc);
-          if (mimeTypeCurrentItem.equalsIgnoreCase(mimeTypeSelectedElement)
-              && currentItem.getChecked() != ListItem.CHECKED) {
-            currentItem.setChecked(true);
-            notifyItemChanged(z);
-          }
-        }
-      }
-    }
-  }
-
-  public void toggleSameDates() {
-    ArrayList<Integer> checkedItemsIndexes = getCheckedItemsIndex();
-    for (int i = 0; i < checkedItemsIndexes.size(); i++) {
-      ListItem selectedItem = getItemsDigested().get(checkedItemsIndexes.get(i));
-
-      if (!selectedItem.specialTypeHasFile()) {
-        continue;
-      }
-
-      LayoutElementParcelable selectedElement = selectedItem.requireLayoutElementParcelable();
-      for (int y = 0; y < getItemsDigested().size(); y++) {
-        ListItem currentItem = getItemsDigested().get(y);
-        if (!currentItem.specialTypeHasFile()) {
-          // header type list item ('Files' / 'Folders')
-          continue;
-        }
-        String dateModifiedCurrentItem =
-            currentItem.requireLayoutElementParcelable().dateModification.split("\\|")[0];
-        String dateModifiedSelectedElement = selectedElement.dateModification.split("\\|")[0];
-        if (dateModifiedCurrentItem.trim().equalsIgnoreCase(dateModifiedSelectedElement.trim())
-            && currentItem.getChecked() != ListItem.CHECKED) {
-          currentItem.setChecked(true);
-          notifyItemChanged(y);
-        }
-      }
-    }
-  }
-
-  public void toggleFill() {
-    ArrayList<Integer> checkedItemsIndexes = getCheckedItemsIndex();
-    Collections.sort(checkedItemsIndexes);
-    if (checkedItemsIndexes.size() >= 2) {
-      for (int i = checkedItemsIndexes.get(0);
-          i < checkedItemsIndexes.get(checkedItemsIndexes.size() - 1);
-          i++) {
-        Objects.requireNonNull(getItemsDigested()).get(i).setChecked(true);
-        notifyItemChanged(i);
-      }
-    }
-  }
-
-  public void toggleSimilarNames() {
-    ArrayList<Integer> checkedItemsIndexes = getCheckedItemsIndex();
-    for (int i = 0; i < checkedItemsIndexes.size(); i++) {
-      ListItem selectedItem = getItemsDigested().get(checkedItemsIndexes.get(i));
-
-      if (!selectedItem.specialTypeHasFile()) {
-        continue;
-      }
-
-      LayoutElementParcelable selectedElement = selectedItem.requireLayoutElementParcelable();
-      int fuzzinessFactor = selectedElement.title.length() / FUZZYNESS_FACTOR;
-      if (fuzzinessFactor >= 1) {
-        for (int z = 0; z < getItemsDigested().size(); z++) {
-          ListItem currentItem = getItemsDigested().get(z);
-          if (!currentItem.specialTypeHasFile()) {
-            // header type list item ('Files' / 'Folders')
-            continue;
-          }
-          int remainingFuzzyness = fuzzinessFactor;
-
-          char[] currentItemName = currentItem.requireLayoutElementParcelable().title.toCharArray();
-          char[] selectedElementName = selectedElement.title.toCharArray();
-          boolean isSimilar = true;
-          for (int j = 0; j < Math.min(currentItemName.length, selectedElementName.length); j++) {
-            if (currentItemName[j] != selectedElementName[j] && remainingFuzzyness-- < 0) {
-              isSimilar = false;
-              break;
-            }
-          }
-          if (isSimilar
-              && Math.abs(currentItemName.length - selectedElementName.length)
-                  <= remainingFuzzyness) {
-            if (currentItem.getChecked() != ListItem.CHECKED) {
-              currentItem.setChecked(true);
-              notifyItemChanged(z);
-            }
-          }
-        }
-      }
-    }
   }
 
   /**
@@ -1254,13 +1115,6 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     if (dragAndDropPreference != PreferencesConstants.PREFERENCE_DRAG_DEFAULT
         && (getItemsDigested().get(position).getChecked() == ListItem.CHECKED
             || dragAndDropPreference == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT)) {
-      // A previous drag-to-select leaves every item it passed over flagged as "already toggled",
-      // and such items would be skipped by the next drag. Re-arm all of them, not just the one
-      // the drag starts on.
-      for (ListItem item : getItemsDigested()) {
-        item.shouldToggleDragChecked = true;
-      }
-
       if (dragAndDropPreference == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT) {
         getDragSelectController().start(position, view);
       }
@@ -1588,7 +1442,6 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     private final @ListElemType int specialType;
     private boolean checked;
     private boolean animate;
-    private boolean shouldToggleDragChecked = true;
 
     ListItem(@NonNull LayoutElementParcelable layoutElementParcelable) {
       this(false, layoutElementParcelable);
@@ -1642,14 +1495,6 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
      */
     public boolean specialTypeHasFile() {
       return specialType == TYPE_ITEM || specialType == TYPE_BACK;
-    }
-
-    public boolean getShouldToggleDragChecked() {
-      return !checked && this.shouldToggleDragChecked;
-    }
-
-    public void toggleShouldToggleDragChecked() {
-      this.shouldToggleDragChecked = !this.shouldToggleDragChecked;
     }
 
     public void setAnimate(boolean animating) {

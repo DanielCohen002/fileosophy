@@ -951,6 +951,7 @@ public class MainFragment extends Fragment
 
     requireMainActivity().updatePaths(mainFragmentViewModel.getNo());
     requireMainActivity().showFab();
+    requireMainActivity().supportInvalidateOptionsMenu();
     requireMainActivity().getAppbar().getAppbarLayout().setExpanded(true);
     listView.stopScroll();
     fastScroller.setRecyclerView(
@@ -1481,28 +1482,6 @@ public class MainFragment extends Fragment
 
     // not guaranteed to be called unless we call #finish();
     // please move code to onStop
-  }
-
-  public void hide(String path) {
-    DataUtils.getInstance().addHiddenFile(path);
-    File file = new File(path);
-    if (file.isDirectory()) {
-      File f1 = new File(path + "/" + ".nomedia");
-      if (!f1.exists()) {
-        try {
-          requireMainActivity()
-              .mainActivityHelper
-              .mkFile(
-                  new HybridFile(OpenMode.FILE, path),
-                  new HybridFile(OpenMode.FILE, f1.getPath()),
-                  this);
-        } catch (Exception e) {
-          LOG.warn("failure when hiding file", e);
-        }
-      }
-      MediaConnectionUtils.scanFiles(
-          requireMainActivity(), new HybridFile[] {new HybridFile(OpenMode.FILE, path)});
-    }
   }
 
   public void addShortcut(LayoutElementParcelable path) {

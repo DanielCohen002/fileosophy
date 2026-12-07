@@ -25,6 +25,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.amaze.filemanager.R
 import com.amaze.filemanager.application.AppConfig
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
@@ -98,7 +99,9 @@ object UndoManager {
             snackbar?.dismiss()
             snackbar =
                 Snackbar.make(
-                    activity.findViewById<View>(android.R.id.content),
+                    // a CoordinatorLayout parent is what lets the banner be swiped away
+                    (activity.getFAB().parent as? CoordinatorLayout)
+                        ?: activity.findViewById<View>(android.R.id.content),
                     message,
                     UNDO_DURATION_MS,
                 ).setAction(R.string.undo) {

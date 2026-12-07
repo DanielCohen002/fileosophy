@@ -69,15 +69,9 @@
         android:id="@+id/view"
         android:title=""/>
     <item
-        android:id="@+id/hiddenitems"
-        android:visible="false"
-        android:title="@string/hiddenfiles" />
-    <item
         android:id="@+id/clear_trash"
         android:title="@string/clear_trash"
-        android:icon="@drawable/ic_delete_forever_black_24dp"
-        app:iconTint="@android:color/white"
-        app:showAsAction="always"
+        app:showAsAction="never"
         android:visible="false"/>
     <item
         android:id="@+id/sethome"
