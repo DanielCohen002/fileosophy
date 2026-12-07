@@ -885,8 +885,15 @@
     <string name="error.listfile.smb.noipcshare">Error listing files at %s - probably the SMB server does not allow anonymous access to the IPC$ share. You may try specifying the share name directly in connection settings.</string>
     <string name="trash_bin">Trash Bin</string>
     <string name="old_media">Old media</string>
+    <string name="undo_deleted">Deleted</string>
+    <string name="undo_moved">Moved</string>
+    <string name="undo_copied">Copied</string>
+    <string name="undo_done">Undone</string>
+    <string name="undo_failed">Could not undo</string>
+    <string name="show_old_media">Show Old media in settings</string>
     <string name="old_media_summary">Images, videos and audio not modified in over a year</string>
     <string name="clear_trash">Clear trash</string>
+    <string name="clear_trash_title">Clear trash?</string>
     <string name="question_clear_trash">Permanently delete everything in the trash bin?</string>
     <string name="delete_permanently_checkbox">Delete Permanently</string>
     <string name="restore">Restore</string>

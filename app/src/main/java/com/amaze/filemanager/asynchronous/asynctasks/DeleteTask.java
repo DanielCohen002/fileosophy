@@ -60,6 +60,7 @@ import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.PreferenceManager;
 
 import com.afollestad.materialdialogs.MaterialDialog;
+import com.amaze.filemanager.utils.UndoManager;
 import com.amaze.filemanager.ui.activities.superclasses.ThemedActivity;
 import com.amaze.filemanager.ui.dialogs.GeneralDialogCreation;
 import java.lang.ref.WeakReference;
@@ -202,6 +203,7 @@ public class DeleteTask
           new Intent(TAG_INTENT_FILTER_GENERAL)
               .putParcelableArrayListExtra(TAG_INTENT_FILTER_FAILED_OPS, files));
     } else if (compressedExplorerFragment == null) {
+      offerUndo();
       AppConfig.toast(applicationContext, R.string.done);
     }
 
@@ -213,6 +215,18 @@ public class DeleteTask
     NotificationManager notificationManager =
         (NotificationManager) applicationContext.getSystemService(Context.NOTIFICATION_SERVICE);
     notificationManager.cancel(NotificationConstants.COPY_ID);
+  }
+
+  /** Offers to bring back the files that really went to the trash bin. */
+  private void offerUndo() {
+    if (doDeletePermanently) return;
+    ArrayList<String> binned = new ArrayList<>();
+    for (HybridFileParcelable file : files) {
+      if (OpenMode.FILE.equals(file.getMode()) && file.canMoveToBin()) {
+        binned.add(file.getPath());
+      }
+    }
+    UndoManager.INSTANCE.offerUndoDelete(applicationContext, binned);
   }
 
   @Override

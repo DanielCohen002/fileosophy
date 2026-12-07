@@ -48,6 +48,7 @@ import com.amaze.filemanager.filesystem.root.CopyFilesCommand;
 import com.amaze.filemanager.filesystem.root.MoveFileCommand;
 import com.amaze.filemanager.ui.activities.MainActivity;
 import com.amaze.filemanager.ui.notifications.NotificationConstants;
+import com.amaze.filemanager.utils.UndoManager;
 import com.amaze.filemanager.utils.ContextCompatExtKt;
 import com.amaze.filemanager.utils.DatapointParcelable;
 import com.amaze.filemanager.utils.ObtainableServiceBinder;
@@ -277,6 +278,8 @@ public class CopyService extends AbstractProgressiveService {
     private final boolean isRootExplorer;
     private int sourceProgress = 0;
     private int sourceCount = 0;
+    private ArrayList<HybridFileParcelable> transferredFiles;
+    private OpenMode transferMode;
 
     private DoInBackground(boolean isRootExplorer) {
       this.isRootExplorer = isRootExplorer;
@@ -286,6 +289,7 @@ public class CopyService extends AbstractProgressiveService {
 
       ArrayList<HybridFileParcelable> sourceFiles = p1[0].getParcelableArrayList(TAG_COPY_SOURCES);
       sourceCount = sourceFiles.size();
+      transferredFiles = sourceFiles;
 
       // setting up service watchers and initial data packages
       // finding total size on background thread (this is necessary condition for SMB!)
@@ -304,6 +308,7 @@ public class CopyService extends AbstractProgressiveService {
       targetPath = p1[0].getString(TAG_COPY_TARGET);
       move = p1[0].getBoolean(TAG_COPY_MOVE);
       OpenMode openMode = OpenMode.getOpenMode(p1[0].getInt(TAG_COPY_OPEN_MODE));
+      transferMode = openMode;
       copy = new Copy();
       copy.execute(sourceFiles, targetPath, move, openMode);
 
@@ -321,6 +326,18 @@ public class CopyService extends AbstractProgressiveService {
       }
       return null;
     }
+    private void offerUndo() {
+      if (transferMode != OpenMode.FILE || transferredFiles == null) return;
+      ArrayList<UndoManager.Transfer> transfers = new ArrayList<>();
+      for (HybridFileParcelable file : transferredFiles) {
+        transfers.add(new UndoManager.Transfer(file.getPath(), targetPath + "/" + file.getName(c)));
+      }
+      if (move) {
+        UndoManager.INSTANCE.offerUndoMove(c, transfers);
+      } else {
+        UndoManager.INSTANCE.offerUndoCopy(c, transfers);
+      }
+    }
 
     @Override
     public void onPostExecute(Void b) {
@@ -333,6 +350,7 @@ public class CopyService extends AbstractProgressiveService {
       finalizeNotification(copy.failedFOps, move);
       if (copy.failedFOps.isEmpty()) {
         notifyTransferComplete(sourceCount, move);
+        offerUndo();
       }
 
       Intent intent = new Intent(MainActivity.KEY_INTENT_LOAD_LIST);

@@ -47,6 +47,13 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/rename"
+        android:title="@string/rename"
+        android:icon="@drawable/ic_edit_24dp"
+        app:iconTint="@android:color/white"
+        android:visible="false"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/openparent"
         android:visible="false"
         android:title="@string/open_parent" />
@@ -59,9 +66,6 @@
     <item
         android:id="@+id/openwith"
         android:title="@string/open_with"/>
-    <item
-        android:id="@+id/hide"
-        android:title="@string/hide" />
     <item
         android:id="@+id/addshortcut"
         android:title="@string/add_shortcut" />

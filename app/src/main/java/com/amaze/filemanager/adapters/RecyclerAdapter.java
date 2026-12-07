@@ -71,6 +71,7 @@ import com.amaze.filemanager.ui.ItemPopupMenu;
 import com.amaze.filemanager.ui.activities.MainActivity;
 import com.amaze.filemanager.ui.activities.superclasses.PreferenceActivity;
 import com.amaze.filemanager.ui.colors.ColorUtils;
+import com.amaze.filemanager.ui.drag.DragSelectController;
 import com.amaze.filemanager.ui.drag.RecyclerAdapterDragListener;
 import com.amaze.filemanager.ui.fragments.MainFragment;
 import com.amaze.filemanager.ui.fragments.TabFragment;
@@ -78,7 +79,6 @@ import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstan
 import com.amaze.filemanager.ui.icons.Icons;
 import com.amaze.filemanager.ui.icons.MimeTypes;
 import com.amaze.filemanager.ui.provider.UtilitiesProvider;
-import com.amaze.filemanager.ui.selection.SelectionPopupMenu;
 import com.amaze.filemanager.ui.theme.AppTheme;
 import com.amaze.filemanager.ui.views.CircleGradientDrawable;
 import com.amaze.filemanager.utils.AnimUtils;
@@ -170,8 +170,16 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
   private final boolean enableMarquee;
   private final int dragAndDropPreference;
 
-  /** Adapter position the current drag-to-select last reached, or -1 when no drag is running. */
-  public int lastDragSelectPosition = -1;
+  private DragSelectController dragSelectController;
+
+  public DragSelectController getDragSelectController() {
+    if (dragSelectController == null) {
+      dragSelectController =
+          new DragSelectController(this, mainFragment);
+    }
+    return dragSelectController;
+  }
+  private static final int FUZZYNESS_FACTOR = 4;
   private final boolean isGrid;
 
   @IntDef({VIEW_GENERIC, VIEW_PICTURE, VIEW_APK, VIEW_THUMB})
@@ -427,7 +435,7 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
       }
 
       LayoutElementParcelable selectedElement = selectedItem.requireLayoutElementParcelable();
-      int fuzzinessFactor = selectedElement.title.length() / SelectionPopupMenu.FUZZYNESS_FACTOR;
+      int fuzzinessFactor = selectedElement.title.length() / FUZZYNESS_FACTOR;
       if (fuzzinessFactor >= 1) {
         for (int z = 0; z < getItemsDigested().size(); z++) {
           ListItem currentItem = getItemsDigested().get(z);
@@ -1253,7 +1261,9 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         item.shouldToggleDragChecked = true;
       }
 
-      lastDragSelectPosition = position;
+      if (dragAndDropPreference == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT) {
+        getDragSelectController().start(position, view);
+      }
 
       // No drag-entered event fires for the view the drag starts on, so select it here;
       // otherwise the first item touched is never part of the selection.
@@ -1277,10 +1287,9 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
       } else {
         view.startDrag(null, dragShadowBuilder, null, 0);
       }
-      mainFragment
-          .getMainActivity()
-          .initCornersDragListener(
-              false, dragAndDropPreference != PreferencesConstants.PREFERENCE_DRAG_TO_SELECT);
+      if (dragAndDropPreference != PreferencesConstants.PREFERENCE_DRAG_TO_SELECT) {
+        mainFragment.getMainActivity().initCornersDragListener(false, true);
+      }
     }
   }
 

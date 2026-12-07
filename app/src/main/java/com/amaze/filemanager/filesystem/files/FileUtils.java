@@ -459,13 +459,30 @@ public class FileUtils {
   /** Method supports showing a UI to ask user to open a file without any extension/mime */
   public static void openWith(
       final File f, final PreferenceActivity activity, final boolean useNewStack) {
-    openWith(
-        FileProvider.getUriForFile(activity, activity.getPackageName(), f), activity, useNewStack);
+    openWithAppList(
+        FileProvider.getUriForFile(activity, activity.getPackageName(), f),
+        MimeTypes.getMimeType(f.getPath(), f.isDirectory()),
+        activity,
+        useNewStack);
+  }
+
+  /** Shows the list of installed apps able to open the file, instead of the "open as" type list. */
+  public static void openWithAppList(
+      final Uri uri,
+      final String mime,
+      final PreferenceActivity activity,
+      final boolean useNewStack) {
+    OpenFileDialogFragment.Companion.openFileOrShow(
+        uri,
+        mime == null || mime.trim().isEmpty() ? MimeTypes.ALL_MIME_TYPES : mime,
+        useNewStack,
+        activity,
+        true);
   }
 
   public static void openWith(
       final DocumentFile f, final PreferenceActivity activity, final boolean useNewStack) {
-    openWith(f.getUri(), activity, useNewStack);
+    openWithAppList(f.getUri(), f.getType(), activity, useNewStack);
   }
 
   public static void openWith(

@@ -25,6 +25,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Toast
 import androidx.preference.Preference
+import androidx.preference.PreferenceManager
 import com.amaze.filemanager.R
 import com.amaze.filemanager.ui.activities.AboutActivity
 import com.amaze.filemanager.ui.activities.MainActivity
@@ -33,11 +34,23 @@ import com.amaze.filemanager.utils.Utils
 class PrefsFragment : BasePrefsFragment() {
     override val title = R.string.setting
 
+    override fun onResume() {
+        super.onResume()
+        updateOldMediaVisibility()
+    }
+
+    private fun updateOldMediaVisibility() {
+        findPreference<Preference>("old_media")?.isVisible =
+            PreferenceManager.getDefaultSharedPreferences(requireContext())
+                .getBoolean("show_old_media", false)
+    }
+
     override fun onCreatePreferences(
         savedInstanceState: Bundle?,
         rootKey: String?,
     ) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
+        updateOldMediaVisibility()
 
         findPreference<Preference>("old_media")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {

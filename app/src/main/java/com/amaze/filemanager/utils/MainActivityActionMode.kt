@@ -28,6 +28,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.view.ActionMode
+import androidx.appcompat.widget.AppCompatImageView
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.drawerlayout.widget.DrawerLayout
 import com.amaze.filemanager.R
@@ -38,7 +39,7 @@ import com.amaze.filemanager.filesystem.PasteHelper
 import com.amaze.filemanager.filesystem.files.FileUtils
 import com.amaze.filemanager.ui.activities.MainActivity
 import com.amaze.filemanager.ui.dialogs.GeneralDialogCreation
-import com.amaze.filemanager.ui.selection.SelectionPopupMenu.Companion.invokeSelectionDropdown
+import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants
 import java.io.File
 import java.lang.ref.WeakReference
 
@@ -88,9 +89,12 @@ class MainActivityActionMode(private val mainActivityReference: WeakReference<Ma
 
             // assumes that you have "contexual.xml" menu resources
             inflater.inflate(R.menu.contextual, menu)
+            // Select all lives in the circle next to the count
+            menu.removeItem(R.id.all)
             hideOption(R.id.addshortcut, menu)
             hideOption(R.id.share, menu)
             hideOption(R.id.openwith, menu)
+            hideOption(R.id.rename, menu)
             // hideOption(R.id.setringtone,menu);
             mode.title = mainActivity.resources.getString(R.string.select)
             mainActivity
@@ -125,38 +129,36 @@ class MainActivityActionMode(private val mainActivityReference: WeakReference<Ma
                 mainActivity, mainFragmentViewModel, adapter ->
             val checkedItems: ArrayList<LayoutElementParcelable> =
                 mainFragmentViewModel.getCheckedItems()
-            actionModeView?.setOnClickListener {
-                invokeSelectionDropdown(
-                    adapter,
-                    actionModeView!!,
-                    mainFragmentViewModel.currentPath!!,
-                    mainActivity,
+            val toggleSelectAll =
+                View.OnClickListener {
+                    adapter.toggleChecked(
+                        !adapter.areAllChecked(mainFragmentViewModel.currentPath),
+                        mainFragmentViewModel.currentPath,
+                    )
+                    mode.invalidate()
+                }
+            actionModeView?.setOnClickListener(toggleSelectAll)
+            actionModeView?.findViewById<AppCompatImageView>(R.id.select_all_circle)?.apply {
+                setOnClickListener(toggleSelectAll)
+                visibility =
+                    if (mainActivity.mReturnIntent &&
+                        !mainActivity.intent.getBooleanExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+                    ) {
+                        View.GONE
+                    } else {
+                        View.VISIBLE
+                    }
+                setImageResource(
+                    if (adapter.areAllChecked(mainFragmentViewModel.currentPath)) {
+                        R.drawable.ic_select_all_circle_filled
+                    } else {
+                        R.drawable.ic_select_all_circle_empty
+                    },
                 )
             }
             val textView: AppCompatTextView = actionModeView!!.findViewById(R.id.item_count)
             textView.text = checkedItems.size.toString()
 
-            if (mainActivity.mReturnIntent &&
-                !mainActivity.intent.getBooleanExtra(
-                    Intent.EXTRA_ALLOW_MULTIPLE,
-                    false,
-                )
-            ) {
-                // Only one item can be returned, so there should not be a "Select all" button
-                hideOption(R.id.all, menu)
-            } else {
-                menu.findItem(R.id.all)
-                    .setTitle(
-                        if (checkedItems.size
-                            == mainFragmentViewModel.folderCount +
-                            mainFragmentViewModel.fileCount
-                        ) {
-                            R.string.deselect_all
-                        } else {
-                            R.string.select_all
-                        },
-                    )
-            }
 
             if (mainFragmentViewModel.openMode != OpenMode.FILE &&
                 mainFragmentViewModel.openMode != OpenMode.TRASH_BIN &&
@@ -170,6 +172,7 @@ class MainActivityActionMode(private val mainActivityReference: WeakReference<Ma
             hideOption(R.id.openparent, menu)
             if (checkedItems.size == 1) {
                 showOption(R.id.addshortcut, menu)
+                showOption(R.id.rename, menu)
                 showOption(R.id.openwith, menu)
                 showOption(R.id.share, menu)
                 if (mainFragmentViewModel.getCheckedItems()[0].isDirectory) {
@@ -185,17 +188,17 @@ class MainActivityActionMode(private val mainActivityReference: WeakReference<Ma
                     }
                 }
                 hideOption(R.id.openwith, menu)
+                hideOption(R.id.rename, menu)
                 hideOption(R.id.addshortcut, menu)
             }
             if (mainFragmentViewModel.openMode != OpenMode.FILE) {
                 hideOption(R.id.openwith, menu)
-                hideOption(R.id.hide, menu)
+                hideOption(R.id.rename, menu)
                 hideOption(R.id.addshortcut, menu)
                 if (mainFragmentViewModel.openMode == OpenMode.TRASH_BIN) {
                     hideOption(R.id.cpy, menu)
                     hideOption(R.id.cut, menu)
                     hideOption(R.id.share, menu)
-                    hideOption(R.id.hide, menu)
                     hideOption(R.id.addshortcut, menu)
                     hideOption(R.id.ex, menu)
                     showOption(R.id.delete, menu)
@@ -299,42 +302,9 @@ class MainActivityActionMode(private val mainActivityReference: WeakReference<Ma
 
                     true
                 }
-                R.id.all -> {
-                    safeLet(
-                        mainActivity.currentMainFragment?.mainFragmentViewModel,
-                        mainActivity.currentMainFragment?.adapter,
-                    ) {
-                            mainFragmentViewModel, adapter ->
-                        if (adapter.areAllChecked(mainFragmentViewModel.currentPath)) {
-                            adapter.toggleChecked(
-                                false,
-                                mainFragmentViewModel.currentPath,
-                            )
-                            item.setTitle(R.string.select_all)
-                        } else {
-                            adapter.toggleChecked(
-                                true,
-                                mainFragmentViewModel.currentPath,
-                            )
-                            item.setTitle(R.string.deselect_all)
-                        }
-                    }
-                    mode.invalidate()
-                    true
-                }
                 R.id.rename -> {
                     val f: HybridFileParcelable = checkedItems[0].generateBaseFile()
                     mainActivity.currentMainFragment?.rename(f)
-                    mode.finish()
-                    true
-                }
-                R.id.hide -> {
-                    var i1 = 0
-                    while (i1 < checkedItems.size) {
-                        mainActivity.currentMainFragment?.hide(checkedItems[i1].desc)
-                        i1++
-                    }
-                    mainActivity.currentMainFragment?.updateList(false)
                     mode.finish()
                     true
                 }
@@ -366,10 +336,13 @@ class MainActivityActionMode(private val mainActivityReference: WeakReference<Ma
                     true
                 }
                 R.id.openwith -> {
-                    FileUtils.openFile(
+                    FileUtils.openWith(
                         File(checkedItems[0].desc),
                         mainActivity,
-                        mainActivity.prefs,
+                        mainActivity.prefs.getBoolean(
+                            PreferencesConstants.PREFERENCE_TEXTEDITOR_NEWSTACK,
+                            false,
+                        ),
                     )
                     true
                 }

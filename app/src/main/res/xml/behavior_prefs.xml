@@ -35,6 +35,13 @@
         app:defaultValue="false"
         app:key="showHidden"
         app:title="@string/hidden" />
+    <com.amaze.filemanager.ui.views.preference.CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:defaultValue="false"
+        app:key="show_old_media"
+        app:summary="@string/old_media_summary"
+        app:title="@string/show_old_media" />
     <Preference
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

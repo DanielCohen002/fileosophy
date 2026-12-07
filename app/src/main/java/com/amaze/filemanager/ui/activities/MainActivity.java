@@ -133,6 +133,7 @@ import com.amaze.filemanager.ui.strings.StorageNamingHelper;
 import com.amaze.filemanager.ui.views.CustomZoomFocusChange;
 import com.amaze.filemanager.ui.views.appbar.AppBar;
 import com.amaze.filemanager.ui.views.drawer.Drawer;
+import com.amaze.filemanager.utils.UndoManager;
 import com.amaze.filemanager.utils.AppConstants;
 import com.amaze.filemanager.utils.BookSorter;
 import com.amaze.filemanager.utils.ContextCompatExtKt;
@@ -471,6 +472,7 @@ public class MainActivity extends PermissionsActivity
     Completable.fromRunnable(
             () -> {
               dataUtils.setHiddenFiles(utilsHandler.getHiddenFilesConcurrentRadixTree());
+              unhideAllFilesOnce();
               dataUtils.setHistory(utilsHandler.getHistoryLinkedList());
               dataUtils.setGridfiles(utilsHandler.getGridViewList());
               dataUtils.setListfiles(utilsHandler.getListViewList());
@@ -602,6 +604,22 @@ public class MainActivity extends PermissionsActivity
         if (main2 != null) ((MainFragment) main2).updateList(false);
       }
     }
+  }
+
+  /** The hide feature was removed: bring back everything it hid, once. */
+  private void unhideAllFilesOnce() {
+    final String doneKey = "hidden_files_cleared";
+    if (getPrefs().getBoolean(doneKey, false)) return;
+    DataUtils dataUtils = DataUtils.getInstance();
+    for (CharSequence hidden : dataUtils.getHiddenFiles().getKeysStartingWith("")) {
+      String path = hidden.toString();
+      File nomedia = new File(path, FileUtils.NOMEDIA_FILE);
+      if (new File(path).isDirectory() && nomedia.isFile()) {
+        nomedia.delete();
+      }
+      dataUtils.removeHiddenFile(path);
+    }
+    getPrefs().edit().putBoolean(doneKey, true).apply();
   }
 
   private void checkForExternalPermission() {
@@ -1183,11 +1201,11 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.search).setVisible(true);
       menu.findItem(R.id.home).setVisible(false);
       menu.findItem(R.id.history).setVisible(false);
-      menu.findItem(R.id.sethome).setVisible(true);
+      menu.findItem(R.id.sethome).setVisible(!isInTrashBin());
       menu.findItem(R.id.clear_trash).setVisible(isInTrashBin());
       menu.findItem(R.id.sort).setVisible(true);
       menu.findItem(R.id.hiddenitems).setVisible(false);
-      menu.setGroupVisible(R.id.add, true);
+      menu.setGroupVisible(R.id.add, !isInTrashBin());
       menu.findItem(R.id.view).setVisible(true);
       menu.findItem(R.id.extract).setVisible(false);
       invalidatePasteSnackbar(true);
@@ -1302,7 +1320,7 @@ public class MainActivity extends PermissionsActivity
                 GeneralDialogCreation.showBasicDialog(
                     mainActivity,
                     R.string.question_clear_trash,
-                    R.string.clear_trash,
+                    R.string.clear_trash_title,
                     R.string.yes,
                     R.string.no);
             dialog
@@ -1454,6 +1472,7 @@ public class MainActivity extends PermissionsActivity
   @Override
   protected void onPause() {
     super.onPause();
+    UndoManager.INSTANCE.detach(this);
     unregisterReceiver(mainActivityHelper.mNotificationReceiver);
     unregisterReceiver(receiver2);
 
@@ -1470,6 +1489,7 @@ public class MainActivity extends PermissionsActivity
 
   @Override
   public void onResume() {
+    UndoManager.INSTANCE.attach(this);
     super.onResume();
     if (materialDialog != null && !materialDialog.isShowing()) {
       materialDialog.show();
@@ -1669,7 +1689,8 @@ public class MainActivity extends PermissionsActivity
   }
 
   public void showFab() {
-    if (getCurrentMainFragment() != null && getCurrentMainFragment().getHideFab()) {
+    if (isInTrashBin()
+        || (getCurrentMainFragment() != null && getCurrentMainFragment().getHideFab())) {
       hideFab();
     } else {
       showFab(getFAB());

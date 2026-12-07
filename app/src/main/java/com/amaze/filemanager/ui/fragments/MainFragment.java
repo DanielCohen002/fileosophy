@@ -172,6 +172,10 @@ public class MainFragment extends Fragment
   private SwipeRefreshLayout nofilesview;
 
   private RecyclerView listView;
+
+  public RecyclerView getListView() {
+    return listView;
+  }
   private UtilitiesProvider utilsProvider;
   private HashMap<String, Bundle> scrolls = new HashMap<>();
   private View rootView;

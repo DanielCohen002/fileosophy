@@ -36,6 +36,7 @@ import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.filesystem.files.CryptUtil
 import com.amaze.filemanager.filesystem.files.MediaConnectionUtils
 import com.amaze.filemanager.ui.activities.MainActivity
+import com.amaze.filemanager.utils.UndoManager
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
@@ -91,6 +92,17 @@ class MoveFilesTask(
                 Toast.LENGTH_LONG,
             )
                 .show()
+        }
+
+        if (mode == OpenMode.FILE) {
+            UndoManager.offerUndoMove(
+                applicationContext,
+                paths.indices.flatMap { i ->
+                    files[i].map {
+                        UndoManager.Transfer(it.path, paths[i] + "/" + it.getName(applicationContext))
+                    }
+                },
+            )
         }
 
         for (i in paths.indices) {

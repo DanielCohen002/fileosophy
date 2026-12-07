@@ -22,7 +22,6 @@ package com.amaze.filemanager.ui.drag
 
 import android.util.Log
 import android.view.DragEvent
-import com.amaze.filemanager.utils.Haptics
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.amaze.filemanager.adapters.RecyclerAdapter
@@ -51,6 +50,7 @@ class RecyclerAdapterDragListener(
     ): Boolean {
         return when (p1?.action) {
             DragEvent.ACTION_DRAG_ENDED -> {
+                adapter.dragSelectController.stop()
                 Log.d(TAG, "ENDING DRAG, DISABLE CORNERS")
                 mainFragment.requireMainActivity().initCornersDragListener(
                     true,
@@ -75,41 +75,7 @@ class RecyclerAdapterDragListener(
                     ) {
                         val listItem = (itemsDigested[holder.adapterPosition])
                         if (dragAndDropPref == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT) {
-                            // A fast drag can jump over rows without an enter event for each,
-                            // so select everything between the last row reached and this one.
-                            val current = holder.adapterPosition
-                            val last = adapter.lastDragSelectPosition
-                            // Only in list view: in a grid a straight drag would also pick up the
-                            // neighbouring tiles that lie between in reading order.
-                            val fillGap =
-                                mainFragment.mainFragmentViewModel?.isList == true &&
-                                    last in itemsDigested.indices
-                            val from = if (fillGap) minOf(last, current) else current
-                            val to = if (fillGap) maxOf(last, current) else current
-                            var selectedAny = false
-                            for (i in from..to) {
-                                val item = itemsDigested[i]
-                                if (item.specialType == RecyclerAdapter.TYPE_BACK ||
-                                    item.checked == ListItem.CHECKED ||
-                                    item.checked == ListItem.UNCHECKABLE
-                                ) {
-                                    continue
-                                }
-                                item.toggleShouldToggleDragChecked()
-                                adapter.toggleChecked(
-                                    i,
-                                    if (i != current) {
-                                        null
-                                    } else if (mainFragment.mainFragmentViewModel?.isList == true) {
-                                        holder.checkImageView
-                                    } else {
-                                        holder.checkImageViewGrid
-                                    },
-                                )
-                                selectedAny = true
-                            }
-                            adapter.lastDragSelectPosition = current
-                            if (selectedAny) Haptics.click(holder.baseItemView.context)
+                            // Selection follows the pointer, see DragSelectController
                         } else {
                             val currentElement = listItem.layoutElementParcelable
                             if (currentElement != null &&
@@ -156,6 +122,16 @@ class RecyclerAdapterDragListener(
                 return true
             }
             DragEvent.ACTION_DRAG_LOCATION -> {
+                if (dragAndDropPref == PreferencesConstants.PREFERENCE_DRAG_TO_SELECT) {
+                    p0?.let {
+                        val location = IntArray(2)
+                        it.getLocationOnScreen(location)
+                        adapter.dragSelectController.onPointerMoved(
+                            location[0] + (p1?.x ?: 0f),
+                            location[1] + (p1?.y ?: 0f),
+                        )
+                    }
+                }
                 holder?.run {
                     if (dragAndDropPref != PreferencesConstants.PREFERENCE_DRAG_TO_SELECT) {
                         holder.baseItemView.run {
