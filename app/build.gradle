@@ -36,8 +36,8 @@ android {
         applicationId "app.fileosophy.files"
         minSdkVersion libs.versions.minSdk.get().toInteger()
         targetSdkVersion libs.versions.targetSdk.get().toInteger()
-        versionCode 185
-        versionName "1.14.7"
+        versionCode 186
+        versionName "1.14.8"
         multiDexEnabled true
 
         vectorDrawables.useSupportLibrary = true

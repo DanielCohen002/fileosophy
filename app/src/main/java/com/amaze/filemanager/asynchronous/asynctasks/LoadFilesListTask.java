@@ -569,6 +569,14 @@ public class LoadFilesListTask
     return songs;
   }
 
+  /** Max rows shown in the Recent tab; newest first. */
+  private static final int RECENT_FILES_MAX = 500;
+
+  /**
+   * Every file on the device known to MediaStore, newest first by the later of date added and date
+   * modified (like the system file app). No age cutoff and no query limit: folders, hidden files
+   * and trash are dropped afterwards, so a limit must not be applied before that.
+   */
   private @Nullable List<LayoutElementParcelable> listRecentFiles() {
     final Context context = this.context.get();
 
@@ -577,63 +585,68 @@ public class LoadFilesListTask
       return null;
     }
 
-    List<LayoutElementParcelable> recentFiles = new ArrayList<>(20);
+    List<LayoutElementParcelable> recentFiles = new ArrayList<>();
     final String[] projection = {
-      MediaStore.Files.FileColumns.DATA, MediaStore.Files.FileColumns.DATE_MODIFIED
+      MediaStore.Files.FileColumns.DATA,
+      MediaStore.Files.FileColumns.DATE_MODIFIED,
+      MediaStore.Files.FileColumns.DATE_ADDED
     };
-    final String selection = MediaStore.Files.FileColumns.DATA + " NOT LIKE ?";
-    final String[] selectionArgs = new String[] {AppConfig.getTrashBinBasePath() + "%"};
-    Calendar c = Calendar.getInstance();
-    c.set(Calendar.DAY_OF_YEAR, c.get(Calendar.DAY_OF_YEAR) - 2);
-    Date d = c.getTime();
+    // 12289 = MTP association (folder)
+    final String selection =
+        MediaStore.Files.FileColumns.DATA
+            + " NOT LIKE ? AND "
+            + "format"
+            + " != 12289 AND "
+            + MediaStore.Files.FileColumns.SIZE
+            + " > 0 AND "
+            + MediaStore.Files.FileColumns.DATA
+            + " NOT LIKE ? AND "
+            + MediaStore.Files.FileColumns.DATA
+            + " NOT LIKE ? AND "
+            + MediaStore.Files.FileColumns.DATA
+            + " NOT LIKE ?";
+    // Like Samsung My Files: no empty files, no hidden (dot) files or folders, no Android/data or Android/obb (Android/media, e.g. WhatsApp, stays).
+    final String[] selectionArgs =
+        new String[] {AppConfig.getTrashBinBasePath() + "%", "%/Android/data/%", "%/Android/obb/%", "%/.%"};
     Cursor cursor;
     try {
-      if (SDK_INT >= Q) {
-        Bundle queryArgs = new Bundle();
-        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, 20);
-        queryArgs.putStringArray(
-            ContentResolver.QUERY_ARG_SORT_COLUMNS,
-            new String[] {MediaStore.Files.FileColumns.DATE_MODIFIED});
-        queryArgs.putInt(
-            ContentResolver.QUERY_ARG_SORT_DIRECTION,
-            ContentResolver.QUERY_SORT_DIRECTION_DESCENDING);
-        queryArgs.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection);
-        queryArgs.putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, selectionArgs);
-        cursor =
-            context
-                .getContentResolver()
-                .query(MediaStore.Files.getContentUri("external"), projection, queryArgs, null);
-      } else {
-        cursor =
-            context
-                .getContentResolver()
-                .query(
-                    MediaStore.Files.getContentUri("external"),
-                    projection,
-                    selection,
-                    selectionArgs,
-                    MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC LIMIT 20");
-      }
+      cursor =
+          context
+              .getContentResolver()
+              .query(
+                  MediaStore.Files.getContentUri("external"),
+                  projection,
+                  selection,
+                  selectionArgs,
+                  null);
     } catch (SecurityException e) {
       // Storage permission denied; treat as no recent files instead of crashing.
       return recentFiles;
     }
     if (cursor == null) return recentFiles;
-    if (cursor.getCount() > 0 && cursor.moveToFirst()) {
-      do {
-        String path = cursor.getString(cursor.getColumnIndex(MediaStore.Files.FileColumns.DATA));
-        File f = new File(path);
-        if (d.compareTo(new Date(f.lastModified())) != 1 && !f.isDirectory()) {
-          HybridFileParcelable strings =
-              RootHelper.generateBaseFile(new File(path), showHiddenFiles);
-          if (strings != null) {
-            LayoutElementParcelable parcelable = createListParcelables(strings);
-            if (parcelable != null) recentFiles.add(parcelable);
-          }
-        }
-      } while (cursor.moveToNext());
+
+    final int dataIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns.DATA);
+    final int modIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns.DATE_MODIFIED);
+    final int addIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns.DATE_ADDED);
+    final List<Object[]> rows = new ArrayList<>();
+    while (cursor.moveToNext()) {
+      String path = cursor.getString(dataIdx);
+      if (path == null) continue;
+      rows.add(new Object[] {path, Math.max(cursor.getLong(modIdx), cursor.getLong(addIdx))});
     }
     cursor.close();
+    Collections.sort(rows, (x, y) -> Long.compare((Long) y[1], (Long) x[1]));
+
+    for (Object[] row : rows) {
+      if (recentFiles.size() >= RECENT_FILES_MAX) break;
+      File f = new File((String) row[0]);
+      if (!f.isFile()) continue;
+      HybridFileParcelable strings = RootHelper.generateBaseFile(f, showHiddenFiles);
+      if (strings != null) {
+        LayoutElementParcelable parcelable = createListParcelables(strings);
+        if (parcelable != null) recentFiles.add(parcelable);
+      }
+    }
     return recentFiles;
   }
 
