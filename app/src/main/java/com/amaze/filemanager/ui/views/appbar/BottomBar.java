@@ -80,6 +80,7 @@ public class BottomBar implements View.OnTouchListener {
   private MainActivity mainActivity;
   private AppBar appbar;
   private String newPath;
+  private String builtButtonsKey;
 
   private FrameLayout frame;
   private LinearLayout pathLayout;
@@ -142,12 +143,14 @@ public class BottomBar implements View.OnTouchListener {
     buttonRoot = new AppCompatImageButton(a);
     buttonRoot.setBackgroundColor(Color.TRANSPARENT);
     buttonRoot.setLayoutParams(buttonParams);
+    buttonRoot.setPadding(dp(a, 8), 0, dp(a, 8), 0);
 
     buttonStorage = new AppCompatImageButton(a);
     buttonStorage.setImageDrawable(
         a.getResources().getDrawable(R.drawable.ic_sd_storage_white_24dp));
     buttonStorage.setBackgroundColor(Color.TRANSPARENT);
     buttonStorage.setLayoutParams(buttonParams);
+    buttonStorage.setPadding(dp(a, 8), 0, dp(a, 8), 0);
 
     arrow = mainActivity.getResources().getDrawable(R.drawable.ic_keyboard_arrow_right_white_24dp);
 
@@ -225,6 +228,10 @@ public class BottomBar implements View.OnTouchListener {
     frame.setOnTouchListener(null);
   }
 
+  private static int dp(MainActivity a, int v) {
+    return (int) (v * a.getResources().getDisplayMetrics().density);
+  }
+
   public void setPathText(String text) {
     pathText.setText(text);
   }
@@ -244,13 +251,22 @@ public class BottomBar implements View.OnTouchListener {
   public void showButtons(final BottomBarButtonPath buttonPathInterface) {
     final String path = buttonPathInterface.getPath();
     if (buttons.getVisibility() == View.VISIBLE) {
+      // Rebuilding identical buttons mid-touch swallows the tap, which happens a lot while a
+      // folder is still loading, so leave them alone when nothing changed
+      final String key = path + "|" + buttonPathInterface.getRootDrawable();
+      if (key.equals(builtButtonsKey) && buttons.getChildCount() > 0) {
+        timer.cancel();
+        timer.start();
+        return;
+      }
+      builtButtonsKey = key;
       lastUsedArrowButton = 0;
       lastUsedFolderButton = 0;
       buttons.removeAllViews();
       buttons.setMinimumHeight(
           Math.max(
               Math.max(pathLayout.getHeight(), frame.getHeight()),
-              (int) (72 * mainActivity.getResources().getDisplayMetrics().density)));
+              (int) (52 * mainActivity.getResources().getDisplayMetrics().density)));
 
       buttonRoot.setImageDrawable(
           mainActivity.getResources().getDrawable(buttonPathInterface.getRootDrawable()));
@@ -260,7 +276,7 @@ public class BottomBar implements View.OnTouchListener {
       View view = new View(mainActivity);
       LinearLayout.LayoutParams params1 =
           new LinearLayout.LayoutParams(
-              appbar.getToolbar().getContentInsetLeft(), LinearLayout.LayoutParams.WRAP_CONTENT);
+              dp(mainActivity, 8), LinearLayout.LayoutParams.WRAP_CONTENT);
       view.setLayoutParams(params1);
       buttons.addView(view);
 
@@ -286,6 +302,11 @@ public class BottomBar implements View.OnTouchListener {
               });
           buttons.addView(buttonRoot);
         } else if (FileUtils.isStorage(paths[i])) {
+          final String internal = Environment.getExternalStorageDirectory().getAbsolutePath();
+          buttonStorage.setImageResource(
+              paths[i].equals(internal)
+                  ? R.drawable.ic_home_white_24dp
+                  : R.drawable.ic_sd_storage_white_24dp);
           buttonStorage.setOnClickListener(
               p1 -> {
                 buttonPathInterface.changePath(paths[k]);
@@ -341,6 +362,7 @@ public class BottomBar implements View.OnTouchListener {
       buttonArrow = new AppCompatImageView(mainActivity);
       buttonArrow.setImageDrawable(arrow);
       buttonArrow.setLayoutParams(buttonParams);
+      buttonArrow.setPadding(0, 0, 0, 0);
       arrowButtons.add(buttonArrow);
     } else {
       buttonArrow = arrowButtons.get(lastUsedArrowButton);
@@ -358,6 +380,12 @@ public class BottomBar implements View.OnTouchListener {
       button = new AppCompatButton(mainActivity);
       button.setTextColor(Utils.getColor(mainActivity, android.R.color.white));
       button.setTextSize(13);
+      button.setMinWidth(0);
+      button.setMinimumWidth(0);
+      button.setMinHeight(0);
+      button.setMinimumHeight(0);
+      final int pad = (int) (6 * mainActivity.getResources().getDisplayMetrics().density);
+      button.setPadding(pad, 0, pad, 0);
       button.setLayoutParams(buttonParams);
       button.setBackgroundResource(0);
       folderButtons.add(button);
@@ -434,6 +462,7 @@ public class BottomBar implements View.OnTouchListener {
       pathLayout.setAlpha(1f);
       pathLayout.setVisibility(View.VISIBLE);
       buttons.setVisibility(View.GONE);
+      builtButtonsKey = null;
     }
 
     if (oldPath.equals(newPath)) return;
