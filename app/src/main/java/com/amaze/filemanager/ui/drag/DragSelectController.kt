@@ -48,6 +48,9 @@ class DragSelectController(
     private var pointerX = 0f
     private var pointerY = 0f
     private var scrolling = false
+    private var originX = Float.NaN
+    private var originY = 0f
+    private var armed = false
     private var lastFrameNanos = 0L
     private var decorView: View? = null
 
@@ -88,6 +91,8 @@ class DragSelectController(
         appliedLow = position
         appliedHigh = position
         checkedBeforeDrag = adapter.getCheckedItemsIndex().toSet()
+        originX = Float.NaN
+        armed = false
         decorView = windowView.rootView.also { it.setOnDragListener(this) }
     }
 
@@ -106,6 +111,17 @@ class DragSelectController(
         if (!isActive) return
         pointerX = screenX
         pointerY = screenY
+        if (originX.isNaN()) {
+            originX = screenX
+            originY = screenY
+        }
+        if (!armed) {
+            // A long press near the list edge must not scroll by itself; wait for a real drag
+            val slop = ARM_DISTANCE_DP * (listView?.resources?.displayMetrics?.density ?: 1f)
+            val dx = screenX - originX
+            val dy = screenY - originY
+            armed = dx * dx + dy * dy > slop * slop
+        }
         updateFromPointer()
         if (!scrolling && scrollStep(System.nanoTime()) != 0) {
             scrolling = true
@@ -192,6 +208,7 @@ class DragSelectController(
 
     /** Pixels to scroll this frame; negative scrolls up. */
     private fun scrollStep(frameTimeNanos: Long): Int {
+        if (!armed) return 0
         val list = listView ?: return 0
         val density = list.resources.displayMetrics.density
         val edge = min(list.height / 4f, EDGE_DP * density)
@@ -224,6 +241,7 @@ class DragSelectController(
     companion object {
         private const val NO_POSITION = -1
         private const val EDGE_DP = 96f
+        private const val ARM_DISTANCE_DP = 24f
         private const val MIN_SPEED_DP = 120f
         private const val MAX_SPEED_DP = 1600f
         private const val NANOS_PER_SECOND = 1_000_000_000f

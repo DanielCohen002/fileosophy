@@ -158,7 +158,7 @@ public class BottomBar implements View.OnTouchListener {
 
           @Override
           public void onFinish() {
-            FileUtils.crossfadeInverse(buttons, pathLayout);
+            // the folder buttons stay up so one tap navigates; no revert to the plain path text
           }
         };
 
@@ -247,7 +247,10 @@ public class BottomBar implements View.OnTouchListener {
       lastUsedArrowButton = 0;
       lastUsedFolderButton = 0;
       buttons.removeAllViews();
-      buttons.setMinimumHeight(pathLayout.getHeight());
+      buttons.setMinimumHeight(
+          Math.max(
+              Math.max(pathLayout.getHeight(), frame.getHeight()),
+              (int) (72 * mainActivity.getResources().getDisplayMetrics().density)));
 
       buttonRoot.setImageDrawable(
           mainActivity.getResources().getDrawable(buttonPathInterface.getRootDrawable()));
@@ -414,6 +417,24 @@ public class BottomBar implements View.OnTouchListener {
     pathText.setText(mainActivity.getString(R.string.folderfilecount, folderCount, fileCount));
 
     final String oldPath = fullPathText.getText().toString();
+
+    // Folder buttons are the default view so navigating takes a single tap. Trash bin and custom
+    // locations have no folder hierarchy, so they keep the plain path text.
+    final boolean navigable = openmode != OpenMode.CUSTOM && openmode != OpenMode.TRASH_BIN;
+    if (navigable && !areButtonsShowing()) {
+      buttons.animate().cancel();
+      pathLayout.animate().cancel();
+      buttons.setAlpha(1f);
+      buttons.setVisibility(View.VISIBLE);
+      pathLayout.setVisibility(View.GONE);
+      showButtons(buttonPathInterface);
+    } else if (!navigable && areButtonsShowing()) {
+      buttons.animate().cancel();
+      pathLayout.animate().cancel();
+      pathLayout.setAlpha(1f);
+      pathLayout.setVisibility(View.VISIBLE);
+      buttons.setVisibility(View.GONE);
+    }
 
     if (oldPath.equals(newPath)) return;
 
