@@ -694,7 +694,11 @@ public class FileUtils {
   public static @Nullable Pair<String, String> splitUri(@NonNull final String path) {
     Uri uri = Uri.parse(path);
     if (uri.getScheme() != null) {
-      String urlPrefix = uri.getScheme() + "://" + uri.getEncodedAuthority();
+      // authority is null for host-less URIs such as the OTG root "otg:/"
+      String urlPrefix =
+          uri.getEncodedAuthority() == null
+              ? uri.getScheme() + ":"
+              : uri.getScheme() + "://" + uri.getEncodedAuthority();
       String retPath = path.substring(urlPrefix.length());
       return new Pair<>(urlPrefix, retPath);
     } else {

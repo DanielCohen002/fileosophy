@@ -451,6 +451,16 @@ class FileUtilsTest {
             assertEquals("smb://user;workgroup:password@1.2.3.4", first)
             assertEquals("/user/My Documents", second)
         }
+
+        FileUtils.splitUri("otg:/")!!.run {
+            assertEquals("otg:", first)
+            assertEquals("/", second)
+        }
+
+        FileUtils.splitUri("otg:/Movies/a.mkv")!!.run {
+            assertEquals("otg:", first)
+            assertEquals("/Movies/a.mkv", second)
+        }
     }
 
     /**

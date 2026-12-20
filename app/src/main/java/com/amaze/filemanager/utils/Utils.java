@@ -314,6 +314,11 @@ public class Utils {
 
   @TargetApi(Build.VERSION_CODES.N)
   public static File getVolumeDirectory(StorageVolume volume) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      // mPath can be the raw /mnt/media_rw mount of a removable drive, which apps cannot read
+      File directory = volume.getDirectory();
+      if (directory != null) return directory;
+    }
     try {
       Field f = StorageVolume.class.getDeclaredField("mPath");
       f.setAccessible(true);

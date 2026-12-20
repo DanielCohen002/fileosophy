@@ -31,6 +31,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.lang.reflect.Field;
@@ -166,5 +167,17 @@ public class UtilsTest {
     File result = Utils.getVolumeDirectory(mock);
     assertNotNull(result);
     assertEquals(new File("/storage/emulated/0"), result);
+  }
+
+  @Test
+  @Config(sdk = {Build.VERSION_CODES.R})
+  public void testGetVolumeDirectoryPrefersPublicDirectoryOnR() throws Exception {
+    StorageVolume mock = mock(StorageVolume.class);
+    Field f = StorageVolume.class.getDeclaredField("mPath");
+    f.setAccessible(true);
+    f.set(mock, new File("/mnt/media_rw/FC0F-C96E"));
+    when(mock.getDirectory()).thenReturn(new File("/storage/FC0F-C96E"));
+
+    assertEquals(new File("/storage/FC0F-C96E"), Utils.getVolumeDirectory(mock));
   }
 }
