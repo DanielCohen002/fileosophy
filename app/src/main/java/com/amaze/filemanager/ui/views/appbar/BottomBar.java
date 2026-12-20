@@ -463,9 +463,6 @@ public class BottomBar implements View.OnTouchListener {
       pathLayout.setVisibility(View.VISIBLE);
       buttons.setVisibility(View.GONE);
       builtButtonsKey = null;
-      // the bar was sized for the folder buttons, remeasure so the count line is not clipped
-      frame.requestLayout();
-      frame.post(() -> frame.getParent().requestLayout());
     }
 
     if (oldPath.equals(newPath)) return;
